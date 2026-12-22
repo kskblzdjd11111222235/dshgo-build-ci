@@ -74,6 +74,15 @@ def sha256_file(path, block=1 << 20):
     return digest.hexdigest()
 
 
+def find_upstream(start):
+    """产物目录往上，找到带 app/lib 的那一层（上游源码根）。"""
+    probe = pathlib.Path(start).resolve()
+    for cand in [probe, *probe.parents]:
+        if (cand / CHAT_SCREEN).exists() and (cand / MODEL_SHEET).exists():
+            return str(cand)
+    raise SystemExit(f"[dart] 从 {start} 往上找不到上游源码根")
+
+
 def patch_dart(repo, tool_console_dir):
     """把两个小件补进 Dart 源码；顺手把新的工具台脚本换掉 tc/agent.mjs。"""
     agent_dest = os.path.join(tool_console_dir, "agent.mjs")
@@ -179,9 +188,8 @@ def main():
         return 2
     out_dir, tool_console_dir = sys.argv[1], sys.argv[2]
 
-    # <repo>/dsh-go/runtime/out/arm64-v8a -> <repo>
-    repo = os.path.abspath(os.path.join(out_dir, "..", "..", "..", ".."))
-    patch_dart(repo, tool_console_dir)
+    # 从产物目录往上找上游源码根：CI 里是 <checkout>/dsh-go，本地可能是 src/
+    patch_dart(find_upstream(out_dir), tool_console_dir)
 
     assets = os.path.join(out_dir, "assets", "runtime")
     manifest_path = os.path.join(assets, "manifest.json")
