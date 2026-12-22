@@ -2,8 +2,9 @@
 """把上游源码改成「插件测试」：换名字、换图标。
 
 用法：python3 ci/patch-fork.py <上游仓库根目录>
-图标读 assets/icon-src.png（由 workflow 下载）。
+只在构建时生效，不改上游仓库。
 """
+import base64
 import pathlib
 import sys
 
@@ -15,14 +16,16 @@ root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else 'dsh-go').resolve()
 gradle = root / 'app/android/app/build.gradle.kts'
 text = gradle.read_text(encoding='utf-8')
 
+# 1) 启动器名字：正式名和 --side 名都换成「插件测试」
 for old in ('else -> "DSH Go"', 'sideBuild -> "DSH Go 测试"'):
+    new = f'else -> "{APP_NAME}"' if old.startswith('else') else f'sideBuild -> "{APP_NAME}"'
     if old in text:
-        new = ('else -> ' if old.startswith('else') else 'sideBuild -> ') + f'"{APP_NAME}"'
         text = text.replace(old, new)
 gradle.write_text(text, encoding='utf-8')
 assert APP_NAME in text, '名字没替换成功'
 print('label ->', APP_NAME)
 
+# 2) 图标：透明底主图 → 各密度 mipmap
 icon_path = root.parent / 'assets/icon-src.png'
 if not icon_path.exists():
     icon_path = root / 'ci/icon-src.png'
@@ -35,25 +38,46 @@ for name, factor in densities.items():
     folder = res / f'mipmap-{name}'
     folder.mkdir(parents=True, exist_ok=True)
 
-    size = int(48 * factor)
+    size = int(48 * factor)                      # 传统方图
     square = art.resize((size, size), Image.LANCZOS)
     square.save(folder / 'ic_launcher.png')
 
-    circular = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+    circular = Image.new('RGBA', (size, size), (0, 0, 0, 0))   # 圆形版
     mask = Image.new('L', (size, size), 0)
     ImageDraw.Draw(mask).ellipse((0, 0, size - 1, size - 1), fill=255)
     circular.paste(square, (0, 0), mask)
     circular.save(folder / 'ic_launcher_round.png')
 
-    canvas = int(108 * factor)
+    canvas = int(108 * factor)                   # 自适应前景：主体占 66%
     inner = int(canvas * 0.66)
     scaled = art.resize((inner, inner), Image.LANCZOS)
     foreground = Image.new('RGBA', (canvas, canvas), (0, 0, 0, 0))
     foreground.paste(scaled, ((canvas - inner) // 2, (canvas - inner) // 2), scaled)
     foreground.save(folder / 'ic_launcher_foreground.png')
 
+    # 主题变体（frost / ink / night）一并替换，免得切换主题又变回鲸鱼
     for variant in ('frost', 'ink', 'night'):
         square.save(folder / f'ic_launcher_{variant}.png')
         foreground.save(folder / f'ic_launcher_{variant}_foreground.png')
 
 print('icons ->', ', '.join(densities))
+
+# 3) 去掉 AI 入口：设置首页的「服务商」那一行（模型账号 / 额度 / 登录都在它后面）
+#    只删这一块：Agents、权限、个性化保留，页面本身还在，深链和插件面板不受影响。
+settings_screen = root / 'app/lib/ui/settings/settings_screen.dart'
+if settings_screen.exists():
+    screen = settings_screen.read_text(encoding='utf-8')
+    providers_tile = """            SettingsTile(
+              icon: AppIcons.providers,
+              tint: SettingsHues.ai,
+              spot: SettingsIndex.entry(SettingsPageId.models),
+              onTap: () => _push(context, const ProvidersPage()),
+            ),
+"""
+    if providers_tile in screen:
+        settings_screen.write_text(screen.replace(providers_tile, ''), encoding='utf-8')
+        print('ai-entry -> 设置首页已移除「服务商」入口')
+    elif 'AppIcons.providers' not in screen:
+        print('ai-entry -> 已经是移除状态，跳过')
+    else:
+        raise SystemExit('ai-entry: 源码结构和预期不符，拒绝继续打包')
