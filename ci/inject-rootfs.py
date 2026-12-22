@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""把工具台脚本和一个预设的自定义 ACP 代理塞进运行时镜像。
+"""把工具台脚本塞进运行时镜像。
 
 为什么不能简单地往 .tar.xz 末尾接一个流：tar 以两块 1024 字节的零块表示结束，
-后面接的东西任何 tar 实现都会当成“归档外”直接忽略。所以只能：
+后面接的东西任何 tar 实现都会当成"归档外"直接忽略。所以只能：
   解压 → 去掉结尾零块 → 追加我们的成员 → 重新压回 xz。
 
-压缩用 xz 命令行（-T0 多线程），比 Python 的 lzma 快很多。
+脚本落在 opt/dsh-go/plugin-test/：opt/dsh-go 是 installer 升级时会整体替换的
+ENGINE_PATHS 之一，所以升级也拿得到；放 /root 下无效，用户家目录不重建。
 
 用法：
   python3 ci/inject-rootfs.py <runtime-out-dir> <tool-console-dir>
@@ -21,15 +22,9 @@ import tarfile
 import tempfile
 import time
 
-CUSTOM_ACP = [
-    {
-        "key": "custom-console",
-        "label": "工具台",
-        "command": "/opt/node/bin/node",
-        "args": ["/root/.dsh/tool-console/agent.mjs"],
-    }
-]
+TARGET_DIR = "opt/dsh-go/plugin-test"
 SCRIPTS = ["agent.mjs", "mcp.mjs", "log.mjs"]
+VERSION_SUFFIX = "+plugintest1"
 BLOCK = 1024
 
 
@@ -68,14 +63,10 @@ def build_additions(tool_console_dir):
             content_bytes += len(data)
             counts["file"] += 1
 
-        add_dir("root/.dsh/tool-console")
+        add_dir(TARGET_DIR)
         for name in SCRIPTS:
             with open(os.path.join(tool_console_dir, name), "rb") as handle:
-                add_file(f"root/.dsh/tool-console/{name}", handle.read())
-        add_dir("root/.dsh-go")
-        add_dir("root/.dsh-go/agents")
-        payload = json.dumps(CUSTOM_ACP, ensure_ascii=False, indent=2).encode() + b"\n"
-        add_file("root/.dsh-go/agents/custom-acp.json", payload)
+                add_file(f"{TARGET_DIR}/{name}", handle.read())
 
     blob = buffer.getvalue()
     while blob.endswith(b"\0" * BLOCK):
@@ -86,8 +77,8 @@ def build_additions(tool_console_dir):
 def strip_trailing_zero_blocks(path):
     """把 tar 结尾的零块截掉，返回截掉之后的长度。"""
     with open(path, "r+b") as handle:
-        size = handle.seek(0, os.SEEK_END)
-        keep = size
+        handle.seek(0, os.SEEK_END)
+        keep = handle.seek(0, os.SEEK_END)
         chunk = BLOCK * 16
         while keep > 0:
             start = max(0, keep - chunk)
@@ -150,14 +141,20 @@ def main():
         entries[kind] = entries.get(kind, 0) + value
     manifest["entries"] = entries
 
+    # 版本号必须变：installer 用 runtimeVersion 判断"已是最新"，
+    # 不变就完全跳过解包，塞进去的文件永远到不了手机。
+    if not manifest["runtimeVersion"].endswith(VERSION_SUFFIX):
+        manifest["runtimeVersion"] += VERSION_SUFFIX
+
     with open(manifest_path, "w", encoding="utf-8") as handle:
         json.dump(manifest, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
 
     spent = int(time.time() - started)
     print(f"[inject] rootfs {before} -> {manifest['rootfsBytes']} 字节，耗时 {spent}s")
-    print(f"[inject] 新增：工具台 {len(SCRIPTS)} 个脚本 + custom-acp.json；"
+    print(f"[inject] 新增：{TARGET_DIR} 下 {len(SCRIPTS)} 个脚本；"
           f"entries dir+{counts['dir']} file+{counts['file']}")
+    print(f"[inject] runtimeVersion={manifest['runtimeVersion']}")
     print(f"[inject] rootfsSha256={manifest['rootfsSha256']}")
     return 0
 
