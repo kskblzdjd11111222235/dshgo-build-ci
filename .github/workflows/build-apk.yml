@@ -78,7 +78,7 @@ jobs:
           open(p, 'w').write(s)
           PY
           if bash tooling/setup-toolchain.sh > /tmp/log-setup.txt 2>&1; then
-            grep -E '^\[toolchain|Flutter defaults|ndk' /tmp/log-setup.txt | tail -20
+            grep -E '^\[toolchain|Flutter defaults' /tmp/log-setup.txt | tail -20
           else
             grep -vE '^ *%|^ *[0-9]+ +[0-9]' /tmp/log-setup.txt | tail -60; exit 1
           fi
@@ -97,7 +97,6 @@ jobs:
               "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" "ndk;$TAWC_NDK"
             fi
             grep -E 'Pkg.Revision' "$ANDROID_HOME/ndk/$TAWC_NDK/source.properties"
-            ls "$ANDROID_HOME/ndk"
           } 2>&1 | grep -vE '^ *\[=*|^ *[0-9]+%|Downloading|Unzipping' | tee /tmp/log-ndk.txt
           echo "ANDROID_NDK_HOME=$DEV_ROOT/android-sdk/ndk/$TAWC_NDK" >> "$GITHUB_ENV"
 
@@ -110,6 +109,32 @@ jobs:
             tail -150 /tmp/log-runtime.txt; exit 1
           fi
           df -h /
+
+      - name: 配 Maven 镜像（绕 429）
+        run: |
+          mkdir -p "$HOME/.gradle"
+          cat > "$HOME/.gradle/init.gradle" <<'GRADLE'
+          def mirrors = [
+            'https://maven.aliyun.com/repository/public',
+            'https://maven.aliyun.com/repository/google',
+            'https://maven.aliyun.com/repository/gradle-plugin',
+          ]
+          settingsEvaluated { settings ->
+            settings.pluginManagement {
+              repositories {
+                mirrors.each { u -> maven { url u } }
+                gradlePluginPortal()
+                google()
+                mavenCentral()
+              }
+            }
+          }
+          allprojects { p ->
+            p.buildscript.repositories { mirrors.each { u -> maven { url u } } }
+            p.repositories { mirrors.each { u -> maven { url u } } }
+          }
+          GRADLE
+          echo 'init.gradle 写入完成'
 
       - name: 放宽 Gradle/Kotlin 内存
         working-directory: dsh-go
@@ -134,13 +159,21 @@ jobs:
           export ANDROID_SDK_ROOT="$DEV_ROOT/android-sdk"
           TAWC_NDK=$(python3 -c "import json;print(json.load(open('runtime/tawcroot/source.json'))['ndkVersion'])")
           export ANDROID_NDK_HOME="$DEV_ROOT/android-sdk/ndk/$TAWC_NDK"
-          echo "ndk=$ANDROID_NDK_HOME"
           echo "sdk.dir=$DEV_ROOT/android-sdk" > app/android/local.properties
-          if bash tooling/build-apk.sh --release --side --no-companion -f arm64 > /tmp/log-apk.txt 2>&1; then
-            tail -40 /tmp/log-apk.txt
-          else
-            tail -200 /tmp/log-apk.txt; exit 1
-          fi
+          ok=0
+          for i in 1 2 3; do
+            echo "---- 第 $i 次尝试 ----"
+            if bash tooling/build-apk.sh --release --side --no-companion -f arm64 >> /tmp/log-apk.txt 2>&1; then
+              ok=1; break
+            fi
+            if grep -qE '429|Too Many Requests|Could not GET' /tmp/log-apk.txt; then
+              echo "网络限流，等 60s 重试"; sleep 60
+            else
+              break
+            fi
+          done
+          tail -45 /tmp/log-apk.txt
+          [ "$ok" = 1 ] || exit 1
 
       - name: 收集产物
         if: always()
