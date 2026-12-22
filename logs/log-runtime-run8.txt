@@ -1,0 +1,315 @@
+[1;34m[runtime 23:04:05][0m === arm64-v8a ===
+[1;34m[runtime 23:04:05][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-cdimage/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.5-base-arm64.tar.gz
+[1;34m[runtime 23:04:22][0m download https://npmmirror.com/mirrors/node/v24.22.3/node-v24.22.3-linux-arm64.tar.xz
+[1;34m[runtime 23:04:26][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/c/ca-certificates/ca-certificates_20260816ubuntu0.24.04.1_all.deb
+curl: (22) The requested URL returned error: 404
+[1;34m[runtime 23:04:27][0m download https://launchpad.net/ubuntu/+archive/primary/+files/ca-certificates_20260816ubuntu0.24.04.1_all.deb
+[1;34m[runtime 23:04:28][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/g/git/git_2.43.0-1ubuntu7.4_arm64.deb
+curl: (22) The requested URL returned error: 404
+[1;34m[runtime 23:04:29][0m download https://launchpad.net/ubuntu/+archive/primary/+files/git_2.43.0-1ubuntu7.4_arm64.deb
+[1;34m[runtime 23:04:31][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/g/git/git-man_2.43.0-1ubuntu7.4_all.deb
+curl: (22) The requested URL returned error: 404
+[1;34m[runtime 23:04:32][0m download https://launchpad.net/ubuntu/+archive/primary/+files/git-man_2.43.0-1ubuntu7.4_all.deb
+[1;34m[runtime 23:04:33][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/b/brotli/libbrotli1_1.1.0-2build2_arm64.deb
+[1;34m[runtime 23:04:37][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/c/curl/libcurl3t64-gnutls_8.5.0-2ubuntu10.16_arm64.deb
+curl: (22) The requested URL returned error: 404
+[1;34m[runtime 23:04:38][0m download https://launchpad.net/ubuntu/+archive/primary/+files/libcurl3t64-gnutls_8.5.0-2ubuntu10.16_arm64.deb
+[1;34m[runtime 23:04:39][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/libe/liberror-perl/liberror-perl_0.17029-2_all.deb
+[1;34m[runtime 23:04:41][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/e/expat/libexpat1_2.6.1-2ubuntu0.6_arm64.deb
+curl: (22) The requested URL returned error: 404
+[1;34m[runtime 23:04:42][0m download https://launchpad.net/ubuntu/+archive/primary/+files/libexpat1_2.6.1-2ubuntu0.6_arm64.deb
+[1;34m[runtime 23:04:42][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/g/gdbm/libgdbm-compat4t64_1.23-5.1build1_arm64.deb
+[1;34m[runtime 23:04:44][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/g/gdbm/libgdbm6t64_1.23-5.1build1_arm64.deb
+[1;34m[runtime 23:04:45][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/k/krb5/libgssapi-krb5-2_1.20.1-6ubuntu2.10_arm64.deb
+curl: (22) The requested URL returned error: 404
+[1;34m[runtime 23:04:46][0m download https://launchpad.net/ubuntu/+archive/primary/+files/libgssapi-krb5-2_1.20.1-6ubuntu2.10_arm64.deb
+[1;34m[runtime 23:04:47][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/k/krb5/libk5crypto3_1.20.1-6ubuntu2.10_arm64.deb
+curl: (22) The requested URL returned error: 404
+[1;34m[runtime 23:04:48][0m download https://launchpad.net/ubuntu/+archive/primary/+files/libk5crypto3_1.20.1-6ubuntu2.10_arm64.deb
+[1;34m[runtime 23:04:49][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/k/keyutils/libkeyutils1_1.6.3-3build1_arm64.deb
+[1;34m[runtime 23:04:50][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/k/krb5/libkrb5-3_1.20.1-6ubuntu2.10_arm64.deb
+curl: (22) The requested URL returned error: 404
+[1;34m[runtime 23:04:51][0m download https://launchpad.net/ubuntu/+archive/primary/+files/libkrb5-3_1.20.1-6ubuntu2.10_arm64.deb
+[1;34m[runtime 23:04:52][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/k/krb5/libkrb5support0_1.20.1-6ubuntu2.10_arm64.deb
+curl: (22) The requested URL returned error: 404
+[1;34m[runtime 23:04:54][0m download https://launchpad.net/ubuntu/+archive/primary/+files/libkrb5support0_1.20.1-6ubuntu2.10_arm64.deb
+[1;34m[runtime 23:04:54][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/o/openldap/libldap2_2.6.10+dfsg-0ubuntu0.24.04.1_arm64.deb
+[1;34m[runtime 23:04:58][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/n/nghttp2/libnghttp2-14_1.59.0-1ubuntu0.4_arm64.deb
+curl: (22) The requested URL returned error: 404
+[1;34m[runtime 23:04:59][0m download https://launchpad.net/ubuntu/+archive/primary/+files/libnghttp2-14_1.59.0-1ubuntu0.4_arm64.deb
+[1;34m[runtime 23:05:00][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/p/perl/libperl5.38t64_5.38.2-3.2ubuntu0.6_arm64.deb
+curl: (22) The requested URL returned error: 404
+[1;34m[runtime 23:05:01][0m download https://launchpad.net/ubuntu/+archive/primary/+files/libperl5.38t64_5.38.2-3.2ubuntu0.6_arm64.deb
+[1;34m[runtime 23:05:03][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/libp/libpsl/libpsl5t64_0.21.2-1.1build1_arm64.deb
+[1;34m[runtime 23:05:05][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/r/rtmpdump/librtmp1_2.4+20151223.gitfa8646d.1-2build7_arm64.deb
+[1;34m[runtime 23:05:07][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/c/cyrus-sasl2/libsasl2-2_2.1.28+dfsg1-5ubuntu3.1_arm64.deb
+curl: (22) The requested URL returned error: 404
+[1;34m[runtime 23:05:10][0m download https://launchpad.net/ubuntu/+archive/primary/+files/libsasl2-2_2.1.28+dfsg1-5ubuntu3.1_arm64.deb
+[1;34m[runtime 23:05:11][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/c/cyrus-sasl2/libsasl2-modules-db_2.1.28+dfsg1-5ubuntu3.1_arm64.deb
+curl: (22) The requested URL returned error: 404
+[1;34m[runtime 23:05:12][0m download https://launchpad.net/ubuntu/+archive/primary/+files/libsasl2-modules-db_2.1.28+dfsg1-5ubuntu3.1_arm64.deb
+[1;34m[runtime 23:05:12][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/libs/libssh/libssh-4_0.10.6-2ubuntu0.5_arm64.deb
+curl: (22) The requested URL returned error: 404
+[1;34m[runtime 23:05:13][0m download https://launchpad.net/ubuntu/+archive/primary/+files/libssh-4_0.10.6-2ubuntu0.5_arm64.deb
+[1;34m[runtime 23:05:14][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/o/openssl/openssl_3.0.13-0ubuntu3.16_arm64.deb
+curl: (22) The requested URL returned error: 404
+[1;34m[runtime 23:05:16][0m download https://launchpad.net/ubuntu/+archive/primary/+files/openssl_3.0.13-0ubuntu3.16_arm64.deb
+[1;34m[runtime 23:05:17][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/p/perl/perl_5.38.2-3.2ubuntu0.6_arm64.deb
+curl: (22) The requested URL returned error: 404
+[1;34m[runtime 23:05:18][0m download https://launchpad.net/ubuntu/+archive/primary/+files/perl_5.38.2-3.2ubuntu0.6_arm64.deb
+[1;34m[runtime 23:05:19][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/p/perl/perl-base_5.38.2-3.2ubuntu0.6_arm64.deb
+curl: (22) The requested URL returned error: 404
+[1;34m[runtime 23:05:20][0m download https://launchpad.net/ubuntu/+archive/primary/+files/perl-base_5.38.2-3.2ubuntu0.6_arm64.deb
+[1;34m[runtime 23:05:21][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/p/perl/perl-modules-5.38_5.38.2-3.2ubuntu0.6_all.deb
+curl: (22) The requested URL returned error: 404
+[1;34m[runtime 23:05:22][0m download https://launchpad.net/ubuntu/+archive/primary/+files/perl-modules-5.38_5.38.2-3.2ubuntu0.6_all.deb
+[1;34m[runtime 23:05:23][0m download https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/pool/main/t/tzdata/tzdata_2026e-0ubuntu0.24.04.1_all.deb
+curl: (22) The requested URL returned error: 404
+[1;34m[runtime 23:05:25][0m download https://launchpad.net/ubuntu/+archive/primary/+files/tzdata_2026e-0ubuntu0.24.04.1_all.deb
+[1;34m[runtime 23:05:25][0m download https://registry.npmmirror.com/-/binary/python-build-standalone/20261021/cpython-3.12.15+20261021-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz
+[1;34m[runtime 23:05:28][0m download https://packages.termux.dev/apt/termux-main/pool/main/p/proot/proot_5.1.107.105_aarch64.deb
+[1;34m[runtime 23:05:29][0m download https://packages.termux.dev/apt/termux-main/pool/main/libt/libtalloc/libtalloc_2.6.0_aarch64.deb
+[1;34m[runtime 23:05:29][0m download https://packages.termux.dev/apt/termux-main/pool/main/liba/libandroid-shmem/libandroid-shmem_0.7_aarch64.deb
+[1;34m[runtime 23:05:30][0m download https://github.com/termux/proot/archive/v5.1.107.105.zip
+patched /home/runner/work/dshgo-build-ci/dshgo-build-ci/dsh-go/runtime/out/arm64-v8a/jniLibs/arm64-v8a/libproot.so: 'libtalloc.so.2' -> 'libtalloc.so' at .dynstr+0x6ff
+patched /home/runner/work/dshgo-build-ci/dshgo-build-ci/dsh-go/runtime/out/arm64-v8a/jniLibs/arm64-v8a/libtalloc.so: 'libtalloc.so.2' -> 'libtalloc.so' at .dynstr+0x78e
+[1;34m[runtime 23:05:30][0m download https://npmmirror.com/mirrors/node/v24.22.3/node-v24.22.3-linux-x64.tar.xz
+[1;34m[runtime 23:05:36][0m npm ci @deepseek-ai/dsh@0.3.0-rc.2 (cpu=arm64, pinned lock)
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 662 packages in 17s
+[1;34m[runtime 23:05:54][0m patching DSH (runtime/patches, pinned for 0.3.0-rc.2)
+DSH patch target: android; selected 119 of 151 declared patches
+cordis.diff: patched node_modules/@deepseek-ai/cordis/lib/index.js (29cb37b11d6e -> 22507e8afba2)
+dsh-cordis-host-runner.diff: patched node_modules/@deepseek-ai/dsh-cordis-host-runner/lib/index.js (b07267216f49 -> 56f5c8dc6edf)
+dsh-cordis-host-runner.diff: patched node_modules/@deepseek-ai/dsh-cordis-host-runner/lib/types/inspect-providers.js (0030f51e7632 -> 1ff7f84ffd39)
+dsh-credentials-local.diff: patched node_modules/@deepseek-ai/dsh-credentials-local/lib/index.js (ea1d5d514e58 -> a76638918c0c)
+dsh-fs-local.diff: patched node_modules/@deepseek-ai/dsh-fs-local/lib/index.js (d2d6173d9eb1 -> 8adc80978e28)
+dsh-plugin-manager.diff: patched node_modules/@deepseek-ai/dsh-plugin-manager/lib/index.js (38c364fab0d2 -> 2443a2f679a5)
+dsh-plugin-manager.diff: patched node_modules/@deepseek-ai/dsh-plugin-manager/lib/types/operations.js (323d44253a48 -> 457fc47f3db5)
+pi-ai.diff: patched node_modules/@earendil-works/pi-ai/dist/api/anthropic-messages.js (88582e72b224 -> dd881b0b82f4)
+pi-ai.diff: patched node_modules/@earendil-works/pi-ai/dist/api/anthropic-messages.lazy.d.ts (d81a9c0d665f -> d6fb90375de4)
+pi-ai.diff: patched node_modules/@earendil-works/pi-ai/dist/api/anthropic-messages.lazy.js (435cd81bb3db -> 50d024dc5247)
+pi-ai.diff: patched node_modules/@earendil-works/pi-ai/dist/api/openai-completions.js (528d9347477e -> e5f5eed9fb23)
+pi-ai.diff: patched node_modules/@earendil-works/pi-ai/dist/api/openai-responses-shared.js (b3a84cba157b -> 223fb24b9841)
+pi-ai.diff: patched node_modules/@earendil-works/pi-ai/dist/api/openai-responses.js (14abe6fe44bc -> 0f892f48693c)
+pi-ai.diff: patched node_modules/@earendil-works/pi-ai/dist/utils/overflow.js (5c83a55c8ab1 -> e9c94fcfcf1a)
+dsh-agent-preset.diff: patched node_modules/@deepseek-ai/dsh-agent-preset/lib/index.js (23cd2dd62ac3 -> 5c8452bdb995)
+dsh-host-webserver.diff: patched node_modules/@deepseek-ai/dsh-host-webserver/lib/index.js (1f2c83e5326a -> 599cf7cd7c87)
+dsh-client-hmr.diff: patched node_modules/@deepseek-ai/dsh-client-hmr/lib/index.js (613b95541e6d -> 1bcd3048949c)
+dsh-client-modules.diff: patched node_modules/@deepseek-ai/dsh-client-modules/lib/index.js (4aaec1c078c5 -> e3ae69e6d019)
+schemastery.diff: patched node_modules/@deepseek-ai/schemastery/lib/index.cjs (aca1c1a47c7b -> 2fbe78040e03)
+schemastery.diff: patched node_modules/@deepseek-ai/schemastery/lib/index.mjs (cfcbe46c7416 -> f9caeae34766)
+dsh-session-title.diff: patched node_modules/@deepseek-ai/dsh-session-title/lib/index.js (ce9aa7dbadd9 -> c9af83e9ecd5)
+dsh-tool-str-replace-editor.diff: patched node_modules/@deepseek-ai/dsh-tool-str-replace-editor/lib/index.js (d400e702c460 -> ab5f5eecd91c)
+dsh-client-ui-conversation.diff: patched node_modules/@deepseek-ai/dsh-client-ui-conversation/lib/client.js (6bc8a50d7032 -> e6b9622cdc71)
+dsh-client-ui-conversation.diff: patched node_modules/@deepseek-ai/dsh-client-ui-conversation/src/client/input/editor/keymap.ts (a283450c9ae1 -> 51c7d67b528b)
+dsh-api-session-controller.diff: patched node_modules/@deepseek-ai/dsh-api-session-controller/lib/index.js (b01d403a8519 -> fffaf754578b)
+dsh-api-session-controller.diff: patched node_modules/@deepseek-ai/dsh-api-session-controller/lib/typert.host.js (e43cec9764bd -> c1624464fe9e)
+dsh-api-session-controller.diff: patched node_modules/@deepseek-ai/dsh-api-session-controller/lib/typert.remote-client.js (a1e2c8e0a4ef -> fb4f7e5c8b1b)
+dsh-api-session-controller.diff: patched node_modules/@deepseek-ai/dsh-api-session-controller/lib/types/commands.d.ts (d6716e1433ed -> 1831f9b246fd)
+dsh-api-session-controller.diff: patched node_modules/@deepseek-ai/dsh-api-session-controller/lib/types/commands.d.ts.map (21c24a9d556e -> 82226f4b5632)
+dsh-api-session-controller.diff: patched node_modules/@deepseek-ai/dsh-api-session-controller/lib/types/commands.js (cc332997c22b -> e6b8970254c3)
+dsh-api-session-controller.diff: patched node_modules/@deepseek-ai/dsh-api-session-controller/lib/types/commands.js.map (0906b1a0ddf7 -> 50edcd9dd002)
+dsh-api-session-controller.diff: patched node_modules/@deepseek-ai/dsh-api-session-controller/lib/types/index.d.ts (91e5bb1f97b1 -> 49457eed29ba)
+dsh-api-session-controller.diff: patched node_modules/@deepseek-ai/dsh-api-session-controller/lib/types/index.js (15cc4fe0bb69 -> 927d42042826)
+dsh-api-session-controller.diff: patched node_modules/@deepseek-ai/dsh-api-session-controller/lib/types/types.d.ts (722cda3ef9ce -> e161e0acbbe6)
+dsh-api-session-controller.diff: patched node_modules/@deepseek-ai/dsh-api-session-controller/lib/types/types.d.ts.map (e22b3ec4111c -> d9a0401c42ae)
+dsh-api-session-controller.diff: patched node_modules/@deepseek-ai/dsh-api-session-controller/src/commands.ts (ff1995b58dc6 -> 0c388fef9ac9)
+dsh-api-session-controller.diff: patched node_modules/@deepseek-ai/dsh-api-session-controller/src/index.ts (4bb1165f3ecb -> 8859018c1052)
+dsh-api-session-controller.diff: patched node_modules/@deepseek-ai/dsh-api-session-controller/src/types.ts (32d54115e14e -> 8f2743d89e9f)
+dsh-app-boot.diff: patched node_modules/@deepseek-ai/dsh-app-boot/lib/index.js (97f6fdd5beb6 -> 3e47adf5ab65)
+dsh-app-boot.diff: patched node_modules/@deepseek-ai/dsh-app-boot/lib/worker/profile-resolution-bootstrap.js (7c1300e08ddf -> d33fdd453453)
+dsh-app-boot.diff: patched node_modules/@deepseek-ai/dsh-app-boot/lib/types/profile.d.ts (9958e82038c8 -> e3f415bccd14)
+dsh-app-boot.diff: patched node_modules/@deepseek-ai/dsh-app-boot/lib/types/index.d.ts (df4b0d459c56 -> 09f4b0dfe409)
+dsh-home-paths.diff: patched node_modules/@deepseek-ai/dsh-home-paths/lib/index.js (eb8d2b6b458f -> 3c33c14b0570)
+dsh-skill-filesystem.diff: patched node_modules/@deepseek-ai/dsh-skill-filesystem/lib/index.js (b00124749497 -> 8cd599e7ff5d)
+dsh-skill-filesystem.diff: patched node_modules/@deepseek-ai/dsh-skill-filesystem/src/index.ts (8c4c65d6f4da -> 70e8c0cd30ae)
+dsh-skill-filesystem.diff: patched node_modules/@deepseek-ai/dsh-skill-filesystem/src/discover.ts (a9b113638777 -> 18b3606300c1)
+dsh-subprocess-local.diff: patched node_modules/@deepseek-ai/dsh-subprocess-local/lib/output.js (9a37c9634fa4 -> 441f2dc76879)
+dsh-subprocess-local.diff: patched node_modules/@deepseek-ai/dsh-subprocess-local/lib/index.js (5e83901c1925 -> 39d54abc38ca)
+dsh-config-editor.diff: patched node_modules/@deepseek-ai/dsh-config-editor/lib/index.js (344dc25df017 -> c8432a79f0d0)
+dsh-config-editor.diff: patched node_modules/@deepseek-ai/dsh-config-editor/lib/types/index.d.ts (407ad49c2d7b -> 80a9c7cfa78f)
+dsh-session-projection-cache.diff: patched node_modules/@deepseek-ai/dsh-session-projection-cache/lib/index.js (f8054923ffc5 -> d32ff26cf96d)
+dsh-storage-domain.diff: patched node_modules/@deepseek-ai/dsh-storage-domain/lib/index.js (896aa429d67c -> 1b3499e2fb66)
+dsh-storage-json.diff: patched node_modules/@deepseek-ai/dsh-storage-json/lib/index.js (dbf03390337f -> 5bc6633e3715)
+dsh-agent-loop.diff: patched node_modules/@deepseek-ai/dsh-agent-loop/lib/index.js (0fd3fdba8bc0 -> 3e9cea650149)
+dsh-agent-loop.diff: patched node_modules/@deepseek-ai/dsh-agent-loop/lib/types/inbox.d.ts (f40691b0d2ef -> f77f9ac34b45)
+dsh-schedule.diff: patched node_modules/@deepseek-ai/dsh-schedule/lib/index.js (0f088872a0f7 -> 1fcbc3589fa2)
+dsh-session-auto-resume.diff: patched node_modules/@deepseek-ai/dsh-session-auto-resume/lib/index.js (d2f3edf58d59 -> 5384e171f24c)
+dsh-session-persistence-jsonl.diff: patched node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/index.js (062bedf05da1 -> d64c7d1e8978)
+dsh-session-query-sqlite.diff: patched node_modules/@deepseek-ai/dsh-session-query-sqlite/lib/index.js (30e98a557f7f -> 5c702f5f67e6)
+dsh-session-query.diff: patched node_modules/@deepseek-ai/dsh-session-query/lib/index.js (5bd7c55d47c3 -> c7b77b4288bd)
+dsh-session.diff: patched node_modules/@deepseek-ai/dsh-session/lib/types/types.d.ts (929320df82b2 -> 7d7513b74d86)
+dsh-workspace.diff: patched node_modules/@deepseek-ai/dsh-workspace/lib/index.js (cfdcbf33f6b6 -> 74b41623ffaa)
+dsh-atomic-write.diff: patched node_modules/@deepseek-ai/dsh-atomic-write/lib/index.js (2c8c540cafa3 -> 3e7fbdb15dcb)
+dsh-file-reference-local.diff: patched node_modules/@deepseek-ai/dsh-file-reference-local/lib/index.js (432b70aa344d -> 3f57a5a90556)
+dsh-tool-fs-search.diff: patched node_modules/@deepseek-ai/dsh-tool-fs-search/lib/index.js (9d7967b0c2ac -> cff1489cc266)
+dsh-api-job-controller.diff: patched node_modules/@deepseek-ai/dsh-api-job-controller/lib/index.js (0494d965e546 -> e384f5cd2237)
+dsh-jobs-local.diff: patched node_modules/@deepseek-ai/dsh-jobs-local/lib/index.js (025488230a7e -> f6430f6423fd)
+dsh-mcp-resources.diff: patched node_modules/@deepseek-ai/dsh-mcp-resources/lib/index.js (a7fbad88c70e -> 1e38846bb9f4)
+dsh-mcp-resources.diff: patched node_modules/@deepseek-ai/dsh-mcp-resources/src/index.ts (ad814290ae85 -> 3a65f14bdf52)
+dsh-llm-pi-ai.diff: patched node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js (ed9e91ce1ee5 -> 7cebb293090f)
+dsh-llm-pi-ai.diff: patched node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/types/adapter.d.ts.map (9207ad3642bb -> ce687e90fef1)
+dsh-llm-pi-ai.diff: patched node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/types/adapter.js.map (d141c47a46f2 -> fe49a19cff0d)
+dsh-llm-pi-ai.diff: patched node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/types/discovery.d.ts.map (25473e650e41 -> 4cd92ee353cc)
+dsh-llm-pi-ai.diff: patched node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/types/discovery.js.map (431e8d216b6f -> 9f504ff39d21)
+dsh-llm-pi-ai.diff: patched node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/types/stream.d.ts.map (0e44e0be8864 -> a49d53092f1b)
+dsh-llm-pi-ai.diff: patched node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/types/stream.js.map (badebf67d7c5 -> 443081097601)
+dsh-llm-pi-ai.diff: patched node_modules/@deepseek-ai/dsh-llm-pi-ai/src/adapter.ts (8ab72c12ffb4 -> de328ed5316c)
+dsh-llm-pi-ai.diff: patched node_modules/@deepseek-ai/dsh-llm-pi-ai/src/discovery.ts (fa642251cdff -> 806b7139a98c)
+dsh-llm-pi-ai.diff: patched node_modules/@deepseek-ai/dsh-llm-pi-ai/src/stream.ts (c9227c1ac413 -> e3aab06eb201)
+dsh-agent-preset-registry.diff: patched node_modules/@deepseek-ai/dsh-agent-preset-registry/lib/index.js (32973f2c2264 -> c5fb6a865c0a)
+dsh-agent-preset-registry.diff: patched node_modules/@deepseek-ai/dsh-agent-preset-registry/src/index.ts (ec7fe68ac296 -> ae3677864a34)
+dsh-system-prompt.diff: patched node_modules/@deepseek-ai/dsh-system-prompt/lib/index.js (8b77eb826132 -> d2f07177bf08)
+dsh-session-reference.diff: patched node_modules/@deepseek-ai/dsh-session-reference/lib/index.js (111160feaccd -> b5af0f6cba8f)
+dsh-otel.diff: patched node_modules/@deepseek-ai/dsh-otel/lib/index.js (684fba29586b -> a2804131cb25)
+core.diff: patched node_modules/@opentelemetry/core/build/src/platform/node/sdk-info.js (653cee1e33ac -> 6d72b14827a3)
+resources.diff: patched node_modules/@opentelemetry/resources/build/src/ResourceImpl.js (f6ce6fd1d68d -> e05a077f05aa)
+resources.diff: patched node_modules/@opentelemetry/resources/build/src/detectors/EnvDetector.js (069615dda8ec -> f4639c378160)
+sdk-logs.diff: patched node_modules/@opentelemetry/sdk-logs/build/src/LogRecordImpl.js (525183b7b85f -> 4ae740e0752a)
+semantic-conventions.diff: patched node_modules/@opentelemetry/semantic-conventions/package.json (8cb17fe33915 -> 3aa99dc595e7)
+dsh-output-retention.diff: patched node_modules/@deepseek-ai/dsh-output-retention/lib/index.js (de82f0000afe -> a0f8acf721b7)
+dsh-settings.diff: patched node_modules/@deepseek-ai/dsh-settings/lib/index.js (a5a49667701c -> e667b4a8276c)
+dsh-spill-local.diff: patched node_modules/@deepseek-ai/dsh-spill-local/lib/index.js (bd9725e7d561 -> 40d130136f20)
+dsh-tool-terminal.diff: patched node_modules/@deepseek-ai/dsh-tool-terminal/lib/index.js (d970dc91bd02 -> 75cf1fba62e7)
+dsh-time-context.diff: patched node_modules/@deepseek-ai/dsh-time-context/lib/index.js (f849e02ba969 -> 2492f6f4a122)
+dsh-web-fetch-http.diff: patched node_modules/@deepseek-ai/dsh-web-fetch-http/lib/index.js (6ebc3f013f43 -> 391e6572023d)
+dsh-api-workspace-files.diff: patched node_modules/@deepseek-ai/dsh-api-workspace-files/lib/index.js (0bf07ad8b77c -> ca0f87742c8e)
+dsh-agent-default-model.diff: patched node_modules/@deepseek-ai/dsh-agent-default-model/lib/index.js (b85cc1c013af -> 9c615dfdf5a8)
+dsh-agent-default-model.diff: patched node_modules/@deepseek-ai/dsh-agent-default-model/lib/types/index.d.ts (c1490215f115 -> 89a8de0a0977)
+dsh-agent-default-model.diff: patched node_modules/@deepseek-ai/dsh-agent-default-model/lib/types/index.d.ts.map (487db54af33a -> 8ad6e4343a17)
+dsh-agent-default-model.diff: patched node_modules/@deepseek-ai/dsh-agent-default-model/lib/types/index.js.map (9111def5abd4 -> e9d8f054031c)
+dsh-agent-default-model.diff: patched node_modules/@deepseek-ai/dsh-agent-default-model/src/index.ts (a2242ab84e06 -> 68d78287e55b)
+dsh-tool-schedule.diff: patched node_modules/@deepseek-ai/dsh-tool-schedule/lib/index.js (250dd597be2c -> d092ebc2ff9a)
+dsh-tool-jobs.diff: patched node_modules/@deepseek-ai/dsh-tool-jobs/lib/index.js (15e8d3656ea3 -> f3a0b801abeb)
+dsh-plugin-detail.diff: patched node_modules/@deepseek-ai/dsh-plugin-detail/lib/index.js (47ee52c67c62 -> a82f66cb893c)
+dsh-session-stats.diff: patched node_modules/@deepseek-ai/dsh-session-stats/lib/index.js (d4599ba27785 -> 415022b9305f)
+dsh-terminal-bash.diff: patched node_modules/@deepseek-ai/dsh-terminal-bash/lib/index.js (30ba8ff50082 -> 9aec23be4c40)
+dsh-session-log-export.diff: patched node_modules/@deepseek-ai/dsh-session-log-export/lib/index.js (97260702610f -> 422c6f4ba982)
+dsh-plan-mode.diff: patched node_modules/@deepseek-ai/dsh-plan-mode/lib/index.js (7f0dea949d7c -> 0422053cb1ee)
+dsh-tool-fs.diff: patched node_modules/@deepseek-ai/dsh-tool-fs/lib/index.js (5a3c2acc67bd -> 7c2f02c547c6)
+dsh-tool-workflow.diff: patched node_modules/@deepseek-ai/dsh-tool-workflow/lib/index.js (f1a09e276c62 -> 5990fb422e54)
+dsh-tool-web.diff: patched node_modules/@deepseek-ai/dsh-tool-web/lib/index.js (61dea0de8810 -> e8fa78c6848a)
+dsh-tool-skill.diff: patched node_modules/@deepseek-ai/dsh-tool-skill/lib/index.js (d02a38de65d5 -> 88edab5aef7d)
+dsh-session-turn-outline.diff: patched node_modules/@deepseek-ai/dsh-session-turn-outline/lib/index.js (724f09b4c13d -> 8df29b7ad951)
+dsh-llm.diff: patched node_modules/@deepseek-ai/dsh-llm/lib/index.js (12f852f21227 -> ce62624fbc33)
+dsh-llm.diff: patched node_modules/@deepseek-ai/dsh-llm/lib/typert.host.js (dc11e0d74258 -> 61737504e2ad)
+dsh-llm.diff: patched node_modules/@deepseek-ai/dsh-llm/lib/typert.remote-client.d.ts (d6deeb10ab6d -> 2d1f5fa5fa35)
+dsh-llm.diff: patched node_modules/@deepseek-ai/dsh-llm/lib/typert.remote-client.d.ts.map (e26f59a44506 -> d2432ee6c513)
+dsh-llm.diff: patched node_modules/@deepseek-ai/dsh-llm/lib/typert.remote-client.js (39c3cf539f11 -> e20adf718060)
+dsh-llm.diff: patched node_modules/@deepseek-ai/dsh-llm/lib/types/index.d.ts (bbced9e01f5b -> 4f44be04b662)
+dsh-llm.diff: patched node_modules/@deepseek-ai/dsh-llm/lib/types/index.d.ts.map (4f1bc3038142 -> 1615506be711)
+dsh-llm.diff: patched node_modules/@deepseek-ai/dsh-llm/lib/types/index.js (1de5deb08e7c -> a9a5940d8cb4)
+dsh-llm.diff: patched node_modules/@deepseek-ai/dsh-llm/lib/types/index.js.map (b96625cd7792 -> cb8a1d1db829)
+dsh-llm.diff: patched node_modules/@deepseek-ai/dsh-llm/lib/types/types.d.ts (bcef4cb64e4c -> d2c51bd64386)
+dsh-llm.diff: patched node_modules/@deepseek-ai/dsh-llm/lib/types/types.d.ts.map (0895e5a3e3ca -> 91346f55faf5)
+dsh-llm.diff: patched node_modules/@deepseek-ai/dsh-llm/src/index.ts (d0392ffa974b -> 1e4a19717dce)
+dsh-llm.diff: patched node_modules/@deepseek-ai/dsh-llm/src/types.ts (dce0d65e7eaf -> 18efb12c9f60)
+dsh-attachment-local.diff: patched node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js (8eae0130e2c3 -> a83222ab7b4b)
+dsh-tool-ralph.diff: patched node_modules/@deepseek-ai/dsh-tool-ralph/lib/index.js (ca6336760aa4 -> 1ef192ebe080)
+dsh-repeat-tool-reminder.diff: patched node_modules/@deepseek-ai/dsh-repeat-tool-reminder/lib/index.js (2c2e3a934b2a -> 3862486ca67e)
+dsh-util-values.diff: patched node_modules/@deepseek-ai/dsh-util-values/lib/index.js (f0a19f9dea54 -> f3fe5cdd163e)
+dsh-compaction-tool-result-pruner.diff: patched node_modules/@deepseek-ai/dsh-compaction-tool-result-pruner/lib/index.js (e86442e9a240 -> 51535b97f001)
+dsh-workspace-changes.diff: patched node_modules/@deepseek-ai/dsh-workspace-changes/lib/index.js (b19b34507691 -> b4e25fc33a75)
+dsh-fs-patch.diff: patched node_modules/@deepseek-ai/dsh-fs-patch/lib/index.js (c70df243ca65 -> e92639f30b2a)
+dsh-agent-instructions.diff: patched node_modules/@deepseek-ai/dsh-agent-instructions/lib/index.js (c625ce069a08 -> adb0e15bd9c9)
+cordis-plugin-loader.diff: patched node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js (7d434738dbbe -> 136a4989e967)
+dsh-tools.diff: patched node_modules/@deepseek-ai/dsh-tools/lib/shared-DQyaYz78.js (163e5775bcde -> 40a8d8aa9f41)
+dsh-tools.diff: patched node_modules/@deepseek-ai/dsh-tools/lib/types/contracts.d.ts (9aec4a2a9ece -> a80d493b1234)
+dsh-tools.diff: patched node_modules/@deepseek-ai/dsh-tools/lib/types/events.d.ts (291c223c72be -> 02b929df94b4)
+dsh-tools.diff: patched node_modules/@deepseek-ai/dsh-tools/lib/index.js (836457f3df57 -> c1e65cbd5432)
+dsh-mcp-client.diff: patched node_modules/@deepseek-ai/dsh-mcp-client/lib/index.js (2b75e7f32dd3 -> dc870cd10804)
+dsh-mcp-client.diff: patched node_modules/@deepseek-ai/dsh-mcp-client/lib/phone-runs.js (e3b0c44298fc -> 57cfbeb3c2a9)
+dsh-mcp-client.diff: patched node_modules/@deepseek-ai/dsh-mcp-client/lib/types/config.d.ts (17a35c7cc101 -> 88fc7606de89)
+dsh-mcp-client.diff: patched node_modules/@deepseek-ai/dsh-mcp-client/lib/types/config.js (585ff626db37 -> 0cc65fcca337)
+dsh-mcp-client.diff: patched node_modules/@deepseek-ai/dsh-mcp-client/lib/types/connection.js (79fa3f158f72 -> 35a3f764efef)
+dsh-mcp-client.diff: patched node_modules/@deepseek-ai/dsh-mcp-client/lib/types/index.d.ts (644fcd260b25 -> 8d1a7caa4d06)
+dsh-mcp-client.diff: patched node_modules/@deepseek-ai/dsh-mcp-client/lib/types/tools.d.ts (3c93df7524b3 -> 338fd182ad42)
+dsh-mcp-client.diff: patched node_modules/@deepseek-ai/dsh-mcp-client/lib/types/tools.js (394af8f388b6 -> f3f206497597)
+dsh-api-remotes.diff: patched node_modules/@deepseek-ai/dsh-api-remotes/lib/client.js (6024bc6edcdf -> b29c9be52ca0)
+dsh-api-remotes.diff: patched node_modules/@deepseek-ai/dsh-api-remotes/lib/client.js.map (986bc5ca90f1 -> 315326b9faa5)
+dsh-api-remotes.diff: patched node_modules/@deepseek-ai/dsh-api-remotes/lib/index.js (44315170905d -> 17e808ce67bc)
+dsh-api-remotes.diff: patched node_modules/@deepseek-ai/dsh-api-remotes/lib/types/remote-events.js (4e13b0ecb618 -> 15492c1db200)
+dsh-api-remotes.diff: patched node_modules/@deepseek-ai/dsh-api-remotes/lib/types/remote-events.d.ts (1fb2c29f5a70 -> 29c192d7a782)
+dsh-api-remotes.diff: patched node_modules/@deepseek-ai/dsh-api-remotes/src/remote-events.ts (b85d2ec242d7 -> bc19d8add7ea)
+dsh-api-settings-controller.diff: patched node_modules/@deepseek-ai/dsh-api-settings-controller/lib/index.js (b52eee8c4fd9 -> 9075084d41f7)
+dsh-api-settings-controller.diff: patched node_modules/@deepseek-ai/dsh-api-settings-controller/lib/typert.host.js (96495cd91dae -> a6cb550c8038)
+dsh-api-settings-controller.diff: patched node_modules/@deepseek-ai/dsh-api-settings-controller/lib/typert.remote-client.d.ts.map (de7714706d5a -> a1c5f9dbedb0)
+dsh-api-settings-controller.diff: patched node_modules/@deepseek-ai/dsh-api-settings-controller/lib/typert.remote-client.js (cf861dc5c1ca -> 19b5d698c649)
+dsh-api-settings-controller.diff: patched node_modules/@deepseek-ai/dsh-api-settings-controller/lib/types/models.d.ts (c9aeaab98fd6 -> 62b50f72a016)
+dsh-api-settings-controller.diff: patched node_modules/@deepseek-ai/dsh-api-settings-controller/lib/types/models.d.ts.map (e5ca16721a27 -> 41d6347c02d7)
+dsh-api-settings-controller.diff: patched node_modules/@deepseek-ai/dsh-api-settings-controller/lib/types/models.js (9de169c02721 -> f90df6a5fd96)
+dsh-api-settings-controller.diff: patched node_modules/@deepseek-ai/dsh-api-settings-controller/lib/types/models.js.map (793f8db37c7b -> bbad5dfbf7f8)
+dsh-api-settings-controller.diff: patched node_modules/@deepseek-ai/dsh-api-settings-controller/lib/types/types.d.ts (1b168a2c1869 -> 576677d583ac)
+dsh-api-settings-controller.diff: patched node_modules/@deepseek-ai/dsh-api-settings-controller/lib/types/types.d.ts.map (c8863438dfae -> 76e1e6e32679)
+dsh-api-settings-controller.diff: patched node_modules/@deepseek-ai/dsh-api-settings-controller/src/models.ts (ea0c897002e9 -> 97417e941307)
+dsh-api-settings-controller.diff: patched node_modules/@deepseek-ai/dsh-api-settings-controller/src/types.ts (3a7defe04a6b -> 2442d69144d3)
+rrule.diff: patched node_modules/rrule/dist/es5/rrule.js (653c3065b3fa -> 0a0a5973e93b)
+dsh-client-ui-input-trigger.diff: patched node_modules/@deepseek-ai/dsh-client-ui-input-trigger/lib/client.js (afb3114bd869 -> e32144fc077d)
+dsh-client-ui-input-trigger.diff: patched node_modules/@deepseek-ai/dsh-client-ui-input-trigger/src/client/controller.ts (d20911dd24c1 -> 32230474fd2f)
+dsh-client-ui-agent-preset.diff: patched node_modules/@deepseek-ai/dsh-client-ui-agent-preset/lib/client.js (9093a3ade9be -> 50acbc09eb46)
+dsh-client-ui-agent-preset.diff: patched node_modules/@deepseek-ai/dsh-client-ui-agent-preset/src/client/section-store.ts (ff93e4ff85ea -> 6901f3d3de76)
+dsh-client-ui-settings-web-search.diff: patched node_modules/@deepseek-ai/dsh-client-ui-settings-web-search/lib/client.js (074eac601bcb -> 6e5e0430d419)
+dsh-client-ui-settings-web-search.diff: patched node_modules/@deepseek-ai/dsh-client-ui-settings-web-search/src/client/web-search-card-controller.ts (e383c773bdcf -> 5f223eb1e6f5)
+dsh-llm-deepseek.diff: patched node_modules/@deepseek-ai/dsh-llm-deepseek/lib/index.js (01957ea15b98 -> 76d865de9559)
+dsh-client-ui-chat.diff: patched node_modules/@deepseek-ai/dsh-client-ui-chat/lib/client.js (e5d781039024 -> 5c94af93ff96)
+dsh-client-ui-chat.diff: patched node_modules/@deepseek-ai/dsh-client-ui-chat/src/client/chat/TurnProcessNodeView.tsx (51ed47186d08 -> bfdfe8332abc)
+dsh-client-ui-chat.diff: patched node_modules/@deepseek-ai/dsh-client-ui-chat/src/client/chat/TurnTailNodeView.tsx (62cfaede7ae0 -> 5147f94cb5e6)
+dsh-client-ui-chat.diff: patched node_modules/@deepseek-ai/dsh-client-ui-chat/src/client/locale.ts (85e2e628f316 -> 9701b15db55d)
+genai.diff: patched node_modules/@google/genai/dist/node/index.mjs (a5bd012cd2b6 -> f268496142c7)
+dsh-api-gateway.diff: patched node_modules/@deepseek-ai/dsh-api-gateway/lib/index.js (9040b94bf15d -> 5f0700ef40eb)
+libreoffice-kit.diff: patched node_modules/@deepseek-ai/libreoffice-kit/lib/index.js (316e76ba243b -> 0a733417060f)
+libreoffice-kit.diff: patched node_modules/@deepseek-ai/libreoffice-kit/lib/worker.js (8b1f790435dd -> 39ad8a4d19f5)
+brotli.diff: patched node_modules/brotli/dec/dictionary.js (f7bd7462acad -> 43b58b5daf3a)
+dsh-session-log-deepseek.diff: patched node_modules/@deepseek-ai/dsh-session-log-deepseek/lib/index.js (9d703ecf2d8b -> 6cef0dc6879b)
+dsh-session-log-deepseek.diff: patched node_modules/@deepseek-ai/dsh-session-log-deepseek/lib/types/index.js (e6bb6218f5bb -> e18ef9d0c2b3)
+dsh-agent.diff: patched node_modules/@deepseek-ai/dsh-agent/lib/types/types.d.ts (2916c4e8de6c -> 78231c7c4f49)
+dsh-exec-host.diff: patched node_modules/@deepseek-ai/dsh-exec-host/lib/daemon.js (cf4a4d414d05 -> 05449690c1b4)
+dsh-fs-exec-host.diff: patched node_modules/@deepseek-ai/dsh-fs-exec-host/lib/index.js (04004617323e -> 45a33e38b068)
+dsh-session-store.diff: patched node_modules/@deepseek-ai/dsh-session-store/lib/index.js (38f111e172b6 -> a1711d044a2a)
+dsh-tool-registry-ptc.diff: patched node_modules/@deepseek-ai/dsh-tool-registry-ptc/lib/index.js (db4acbe7220a -> 2ddd69256a18)
+dsh-tool-registry-ptc.diff: patched node_modules/@deepseek-ai/dsh-tool-registry-ptc/lib/types/ptc.js (f3854a3229d3 -> c32d9029edad)
+dsh-util-file-operations.diff: patched node_modules/@deepseek-ai/dsh-util-file-operations/lib/index.js (faa698d1e659 -> 821179c034a0)
+dsh-util-file-operations.diff: patched node_modules/@deepseek-ai/dsh-util-file-operations/lib/types/index.d.ts (221ebeb361bd -> 604f3f264b04)
+dsh-client-ui-settings-general.diff: patched node_modules/@deepseek-ai/dsh-client-ui-settings-general/lib/client.js (823a8616fdc0 -> d179fc0939bd)
+dsh-client-ui-sidebar-documentpreview.diff: patched node_modules/@deepseek-ai/dsh-client-ui-sidebar-documentpreview/lib/client.pdf.js (1495ed850274 -> db5571897cdc)
+dsh-client-ui-sidebar-documentpreview.diff: patched node_modules/@deepseek-ai/dsh-client-ui-sidebar-documentpreview/src/client/pdf/runtime.ts (ebb28e4a1748 -> 2be9f206c628)
+companion/dsh-fs-local.diff: patched node_modules/@deepseek-ai/dsh-fs-local/lib/index.js (8adc80978e28 -> ca69cb7d27df)
+companion/dsh-fs-sandbox.diff: patched node_modules/@deepseek-ai/dsh-fs-sandbox/lib/index.js (e0a22cbb4cbd -> ade29c2f48e9)
+companion/dsh-llm.diff: patched node_modules/@deepseek-ai/dsh-llm/lib/index.js (ce62624fbc33 -> b0f972d9cec0)
+companion/dsh-session.diff: patched node_modules/@deepseek-ai/dsh-session/lib/index.js (ccaca187d206 -> 8842e66c13b3)
+companion/dsh-session-store.diff: patched node_modules/@deepseek-ai/dsh-session-store/lib/index.js (a1711d044a2a -> 9f8048a9fd0a)
+companion/dsh-session-data-persisted.diff: patched node_modules/@deepseek-ai/dsh-session-data-persisted/lib/index.js (b1693a196ded -> 72e606fff6ec)
+companion/dsh-subagent.diff: patched node_modules/@deepseek-ai/dsh-subagent/lib/index.js (08166fa893b8 -> 264ee325263c)
+companion/dsh-tools.diff: patched node_modules/@deepseek-ai/dsh-tools/lib/index.js (c1e65cbd5432 -> d14d45854976)
+companion/dsh-tools.diff: patched node_modules/@deepseek-ai/dsh-tools/lib/pipeline.js (1ff5520b9aac -> c75241001247)
+companion/dsh-tools.diff: patched node_modules/@deepseek-ai/dsh-tools/lib/shared-DQyaYz78.js (40a8d8aa9f41 -> 228955345449)
+companion/dsh-tool-bash.diff: patched node_modules/@deepseek-ai/dsh-tool-bash/lib/index.js (2327fb5282a5 -> f23fa93bb653)
+companion/dsh-compaction-basic.diff: patched node_modules/@deepseek-ai/dsh-compaction-basic/lib/index.js (c140eb3624e5 -> 0143e78d1284)
+companion/dsh-session-title-llm.diff: patched node_modules/@deepseek-ai/dsh-session-title-llm/lib/index.js (5a4b2862aa53 -> a18c87fa7197)
+companion/dsh-llm-deepseek.diff: patched node_modules/@deepseek-ai/dsh-llm-deepseek/lib/index.js (76d865de9559 -> 34b8bffe56ae)
+companion/dsh-agent-loop.diff: patched node_modules/@deepseek-ai/dsh-agent-loop/lib/index.js (3e9cea650149 -> e62f4d2e6509)
+companion/dsh-user-approval.diff: patched node_modules/@deepseek-ai/dsh-user-approval/lib/index.js (2d0cc727cd57 -> 84c3289303e5)
+companion/dsh-api-gateway.diff: patched node_modules/@deepseek-ai/dsh-api-gateway/lib/index.js (5f0700ef40eb -> 5057a4c103af)
+companion/dsh-api-session-controller.diff: patched node_modules/@deepseek-ai/dsh-api-session-controller/lib/types/types.d.ts (e161e0acbbe6 -> d97079f9cee5)
+companion/dsh-api-session-controller.diff: patched node_modules/@deepseek-ai/dsh-api-session-controller/lib/types/commands.d.ts (1831f9b246fd -> 9c30ca93636c)
+companion/dsh-api-session-controller.diff: patched node_modules/@deepseek-ai/dsh-api-session-controller/lib/index.js (fffaf754578b -> 67b944fe7a15)
+companion/dsh-api-session-controller.diff: patched node_modules/@deepseek-ai/dsh-api-session-controller/lib/typert.host.js (c1624464fe9e -> 5d03b68a6c9f)
+companion/dsh-api-session-controller.diff: patched node_modules/@deepseek-ai/dsh-api-session-controller/lib/typert.remote-client.js (fb4f7e5c8b1b -> 915e102a28dd)
+companion/dsh-storage-domain.diff: patched node_modules/@deepseek-ai/dsh-storage-domain/lib/index.js (1b3499e2fb66 -> 9ce4d1e2f8c4)
+companion/dsh-storage-json.diff: patched node_modules/@deepseek-ai/dsh-storage-json/lib/index.js (5bc6633e3715 -> 671c05f4b551)
+companion/dsh-web-deepseek-api.diff: patched node_modules/@deepseek-ai/dsh-web-deepseek-api/lib/index.js (fd5de14860fb -> c5aabfffd264)
+companion/dsh-llm-pi-ai.diff: patched node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js (7cebb293090f -> b5e03d5094a0)
+
+added 1 package in 1s
+[1;34m[runtime 23:05:56][0m npm ci pnpm@11.28.5 (pinned lock)
+
+added 1 package in 1s
+pnpm lock: version=11.28.5 integrity=sha512-SEVj0wtMKtJ8t... installed=11.28.5 extra=[] -> ok
+[1;34m[runtime 23:05:57][0m assembling rootfs (xz)
+rootfs /home/runner/work/dshgo-build-ci/dshgo-build-ci/dsh-go/runtime/out/arm64-v8a/assets/runtime/rootfs-arm64-v8a.tar.xz: 31458 files, 6724 dirs, 1681 symlinks, 898.9 MiB unpacked, 192.0 MiB archive
+wrote /home/runner/work/dshgo-build-ci/dshgo-build-ci/dsh-go/runtime/out/arm64-v8a/assets/runtime/manifest.json
+rootfs ELF objects: 836, wrong-arch: 0, warnings: 0
+[1;34m[runtime 23:07:46][0m arm64-v8a done: 193M archive total, version r17-dsh0.3.0-rc.2-node24.22.3-ubuntu24.04.5-171ad6d14d0f
+wrote /home/runner/work/dshgo-build-ci/dshgo-build-ci/dsh-go/runtime/out/manifest.json

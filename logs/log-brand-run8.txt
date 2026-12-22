@@ -1,0 +1,10 @@
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     2  100     2    0     0      1      0  0:00:02  0:00:01  0:00:01     1
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0 48  345k   48  168k    0     0  49858      0  0:00:07  0:00:03  0:00:04 82785100  345k  100  345k    0     0  88835      0  0:00:03  0:00:03 --:--:--  132k
+assets/icon-src.png: PNG image data, 512 x 512, 8-bit/color RGBA, non-interlaced
+pillow 13.0.0
+label -> 插件测试
+icon -> /home/runner/work/dshgo-build-ci/dshgo-build-ci/assets/icon-src.png (512, 512)
+icons -> mdpi, hdpi, xhdpi, xxhdpi, xxxhdpi
+-rw-r--r-- 1 runner runner 72075 Dec 22 23:00 dsh-go/app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+124:        manifestPlaceholders["appLabel"] = when {
