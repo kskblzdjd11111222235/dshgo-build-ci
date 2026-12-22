@@ -1,0 +1,1 @@
+patched /home/runner/work/dshgo-build-ci/dshgo-build-ci/dev/flutter/packages/flutter_tools/gradle/settings.gradle.kts
