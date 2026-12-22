@@ -7,15 +7,16 @@ on:
 
 permissions:
   contents: write
-  issues: write
 
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 150
     env:
       TZ: Asia/Shanghai
+      DEV_ROOT: ${{ github.workspace }}/dev
       GRADLE_OPTS: -Xmx3072m -XX:MaxMetaspaceSize=768m -Dorg.gradle.daemon=false -Dorg.gradle.vfs.watch=false
+      FLUTTER_VERSION: 3.47.7
     steps:
       - uses: actions/checkout@v4
 
@@ -30,24 +31,35 @@ jobs:
       - name: 拉取上游源码
         run: |
           if git clone --depth 1 --branch main https://github.com/ccch1mneyyy/dsh-go.git dsh-go > /tmp/log-clone.txt 2>&1; then
-            tail -5 /tmp/log-clone.txt; du -sh dsh-go
+            du -sh dsh-go
           else
             tail -50 /tmp/log-clone.txt; exit 1
           fi
 
-      - name: 准备工具链（跳过模拟器镜像）
+      - name: 预装 Flutter（官方源，避开 flutter-io.cn 的 522）
+        run: |
+          mkdir -p "$DEV_ROOT"
+          curl -fL --retry 8 --retry-delay 5 -o /tmp/flutter.tar.xz \
+            "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz"
+          tar -xJf /tmp/flutter.tar.xz -C "$DEV_ROOT"
+          "$DEV_ROOT/flutter/bin/flutter" --version || true
+          df -h /
+
+      - name: 准备工具链（跳过模拟器，改用官方源）
         working-directory: dsh-go
         run: |
           python3 - <<'PY'
           p = 'tooling/setup-toolchain.sh'
           s = open(p).read()
           s = s.replace('"emulator" "$SYSTEM_IMAGE"', '').replace('"emulator"', '')
+          s = s.replace('https://storage.flutter-io.cn', 'https://storage.googleapis.com')
+          s = s.replace('https://pub.flutter-io.cn', 'https://pub.dev')
           open(p, 'w').write(s)
           PY
           if bash tooling/setup-toolchain.sh > /tmp/log-setup.txt 2>&1; then
-            tail -30 /tmp/log-setup.txt
+            tail -25 /tmp/log-setup.txt
           else
-            tail -120 /tmp/log-setup.txt; exit 1
+            tail -150 /tmp/log-setup.txt; exit 1
           fi
           df -h /
 
@@ -55,7 +67,7 @@ jobs:
         working-directory: dsh-go
         run: |
           if bash runtime/build-runtime.sh arm64-v8a > /tmp/log-runtime.txt 2>&1; then
-            tail -30 /tmp/log-runtime.txt
+            tail -25 /tmp/log-runtime.txt
           else
             tail -150 /tmp/log-runtime.txt; exit 1
           fi
@@ -97,7 +109,7 @@ jobs:
             --title "build ${{ github.run_number }}" \
             --notes "upstream ccch1mneyyy/dsh-go (unmodified source, AGPL-3.0)" || true
 
-      - name: 始终把日志提交回仓库便于排查
+      - name: 始终把日志提交回仓库
         if: always()
         run: |
           mkdir -p logs
@@ -107,5 +119,6 @@ jobs:
           git config user.name 'dshgo-ci'
           git config user.email 'ci@users.noreply.github.com'
           git add logs || true
-          git commit -m "logs: run ${{ github.run_number }} (${{ job.status }})" || true
+          git commit -m "logs: run ${{ github.run_number }}" || true
+          git pull --rebase origin main || true
           git push origin HEAD:main || true
