@@ -1,0 +1,9 @@
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     2  100     2    0     0      2      0  0:00:01 --:--:--  0:00:01     2100     2  100     2    0     0      2      0  0:00:01 --:--:--  0:00:01     2
+100  345k  100  345k    0     0   262k      0  0:00:01  0:00:01 --:--:--  262k
+assets/icon-src.png: PNG image data, 512 x 512, 8-bit/color RGBA, non-interlaced
+label -> 插件测试
+icon -> /home/runner/work/dshgo-build-ci/dshgo-build-ci/assets/icon-src.png (512, 512)
+icons -> mdpi, hdpi, xhdpi, xxhdpi, xxxhdpi
+ai-entry -> 设置首页已移除「服务商」入口
+124:        manifestPlaceholders["appLabel"] = when {
