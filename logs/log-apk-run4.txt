@@ -1,0 +1,395 @@
+dsh-go 2.2.0 (12222138, 2026-12-22 21:38 UTC+8) · debug · arm64
+tawcroot build failed: [Errno 2] No such file or directory: '/usr/local/lib/android/sdk/ndk/27.3.13750724/source.properties'
+build-apk: building without libtawcroot.so; the tawcroot launch option will be unavailable
+root-pty build failed: missing NDK tool: /usr/local/lib/android/sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin/clang
+build-apk: building without libdsh-pty.so; interactive root PTY will be unavailable
+→ flutter build apk --debug --flavor arm64 --target-platform android-arm64 --build-name 2.2.0 --build-number 12222138 --dart-define=DSH_APP_VERSION=2.2.0+12222138
+Flutter assets will be downloaded from https://storage.googleapis.com. Make sure you trust this source!
+Resolving dependencies...
+Downloading packages...
+  android_file_picker 2.1.2 (2.4.1 available)
+  archive 4.6.0 (4.7.1 available)
+  asn1lib 1.6.8 (1.6.9 available)
+  code_assets 2.1.0 (2.2.0 available)
+  cross_file 0.3.5+5 (0.4.1 available)
+  cupertino_ui 1.1.5 (1.1.8 available)
+  dart_webrtc 1.8.2 (1.9.1 available)
+  dbus 0.8.0 (0.8.1 available)
+  equatable 2.1.0 (3.0.0 available)
+  file_picker 13.3.0 (13.6.3 available)
+  file_picker_darwin 2.4.0 (2.7.1 available)
+  file_picker_linux 2.0.2 (2.1.0 available)
+  file_picker_platform_interface 4.2.0 (4.5.0 available)
+  file_picker_web 4.2.0 (4.4.0 available)
+  flutter_riverpod 3.4.3 (3.5.0 available)
+  flutter_svg 2.3.2 (2.6.0 available)
+  flutter_webrtc 1.6.3 (1.8.0 available)
+  gpt_markdown 1.4.0 (1.4.2 available)
+  html 0.15.7 (0.15.8 available)
+  http 1.6.0 (1.7.0 available)
+  http_parser 4.1.2 (4.1.3 available)
+  image 4.12.0 (4.13.1 available)
+  image_picker_ios 0.8.13+14 (0.8.13+16 available)
+  jni 1.1.1 (1.3.0 available)
+  jni_flutter 1.0.4+1 (1.1.1 available)
+  jni_util 1.0.0 (1.0.1 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  material_ui 1.9.0 (1.14.0 available)
+  math_expressions 3.2.0 (3.2.1 available)
+  mobile_scanner 7.5.0 (7.5.1 available)
+  native_toolchain_c 0.19.5 (0.19.7 available)
+  objective_c 9.6.2 (9.6.4 available)
+  path_provider 2.1.6 (2.1.7 available)
+  path_provider_android 2.3.1 (2.3.2 available)
+  path_provider_foundation 2.6.0 (2.6.1 available)
+  path_provider_linux 2.2.2 (2.2.3 available)
+  path_provider_windows 2.3.0 (2.3.1 available)
+  petitparser 7.1.0 (7.3.0 available)
+  pinenacl 0.6.0 (0.7.0 available)
+  riverpod 3.4.3 (3.5.0 available)
+  screen_retriever 0.2.2 (0.4.2 available)
+  shared_preferences_android 2.5.4 (2.5.5 available)
+  shared_preferences_foundation 2.6.1 (2.6.2 available)
+  sherpa_onnx 1.13.4 (2.0.4 available)
+  sherpa_onnx_android_arm64 1.13.4 (2.0.4 available)
+  sherpa_onnx_android_armeabi 1.13.4 (2.0.4 available)
+  sherpa_onnx_android_x86 1.13.4 (2.0.4 available)
+  sherpa_onnx_android_x86_64 1.13.4 (2.0.4 available)
+  sherpa_onnx_ios 1.13.8 (2.0.4 available)
+  sherpa_onnx_linux 1.13.8 (2.0.4 available)
+  sherpa_onnx_macos 1.13.8 (2.0.4 available)
+  sherpa_onnx_windows 1.13.8 (2.0.4 available)
+  sqlite3 3.9.1 (3.9.3 available)
+  synchronized 3.5.0 (3.6.1+3 available)
+  test_api 0.7.12 (0.7.16 available)
+  tray_manager 0.5.3 (0.9.2 available)
+  url_launcher_android 6.3.33 (6.3.35 available)
+  url_launcher_windows 3.1.6 (3.1.7 available)
+  uuid 4.6.0 (4.7.0 available)
+  val_highlight 0.1.1 (1.0.0 available)
+  val_highlight_flutter 0.1.1 (1.0.0 available)
+  val_latex 0.1.3 (1.0.0 available)
+  val_latex_flutter 0.1.3 (1.0.0 available)
+  vector_graphics 1.2.5 (1.3.2 available)
+  vector_graphics_codec 1.1.13 (1.2.0 available)
+  vector_graphics_compiler 1.3.4 (1.3.10 available)
+  webrtc_interface 1.5.1 (1.6.0 available)
+  window_manager 0.5.2 (0.7.2 available)
+  windows_file_picker 2.0.1 (2.2.0 available)
+  xml 7.0.1 (7.2.0 available)
+Got dependencies!
+70 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleArm64Debug'...                     
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): flutter_webrtc
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Checking the license for package Android SDK Platform 35 in /home/runner/work/dshgo-build-ci/dshgo-build-ci/dev/android-sdk/licenses
+License for package Android SDK Platform 35 accepted.
+Preparing "Install Android SDK Platform 35 (revision 2)".
+"Install Android SDK Platform 35 (revision 2)" ready.
+Installing Android SDK Platform 35 in /home/runner/work/dshgo-build-ci/dshgo-build-ci/dev/android-sdk/platforms/android-35
+"Install Android SDK Platform 35 (revision 2)" complete.
+"Install Android SDK Platform 35 (revision 2)" finished.
+[=========                              ] 25%                                   
+Checking the license for package Android SDK Platform 34 in /home/runner/work/dshgo-build-ci/dshgo-build-ci/dev/android-sdk/licenses
+License for package Android SDK Platform 34 accepted.
+Preparing "Install Android SDK Platform 34 (revision 3)".
+"Install Android SDK Platform 34 (revision 3)" ready.
+Installing Android SDK Platform 34 in /home/runner/work/dshgo-build-ci/dshgo-build-ci/dev/android-sdk/platforms/android-34
+"Install Android SDK Platform 34 (revision 3)" complete.
+"Install Android SDK Platform 34 (revision 3)" finished.
+Flutter assets will be downloaded from https://storage.googleapis.com. Make sure you trust this source!
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+e: java.lang.RuntimeException: Exception while generating code for:
+FUN LOCAL_FUNCTION_FOR_LAMBDA name:reset$lambda$0$6 visibility:private modality:FINAL returnType:kotlin.Boolean
+  VALUE_PARAMETER BOUND_VALUE_PARAMETER kind:Regular name:this$0 index:0 type:io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController
+  VALUE_PARAMETER kind:Regular name:next index:1 type:kotlin.Boolean
+  BLOCK_BODY
+    VAR name:edit type:@[FlexibleNullability] android.content.SharedPreferences.Editor? [val]
+      CALL 'public abstract fun remove (p0: @[FlexibleNullability] kotlin.String?): @[FlexibleNullability] android.content.SharedPreferences.Editor? declared in android.content.SharedPreferences.Editor' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+        ARG <this>: CALL 'public abstract fun remove (p0: @[FlexibleNullability] kotlin.String?): @[FlexibleNullability] android.content.SharedPreferences.Editor? declared in android.content.SharedPreferences.Editor' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+          ARG <this>: CALL 'public abstract fun remove (p0: @[FlexibleNullability] kotlin.String?): @[FlexibleNullability] android.content.SharedPreferences.Editor? declared in android.content.SharedPreferences.Editor' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+            ARG <this>: CALL 'public abstract fun remove (p0: @[FlexibleNullability] kotlin.String?): @[FlexibleNullability] android.content.SharedPreferences.Editor? declared in android.content.SharedPreferences.Editor' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+              ARG <this>: CALL 'public abstract fun remove (p0: @[FlexibleNullability] kotlin.String?): @[FlexibleNullability] android.content.SharedPreferences.Editor? declared in android.content.SharedPreferences.Editor' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+                ARG <this>: CALL 'public abstract fun remove (p0: @[FlexibleNullability] kotlin.String?): @[FlexibleNullability] android.content.SharedPreferences.Editor? declared in android.content.SharedPreferences.Editor' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+                  ARG <this>: CALL 'public abstract fun edit (): @[FlexibleNullability] android.content.SharedPreferences.Editor? declared in android.content.SharedPreferences' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+                    ARG <this>: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:prefs type:@[FlexibleNullability] android.content.SharedPreferences? visibility:private [final]' type=@[FlexibleNullability] android.content.SharedPreferences? origin=null
+                      receiver: GET_VAR 'this$0: io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController declared in io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController.reset$lambda$0$6' type=io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController origin=null
+                  ARG p0: CONST String type=kotlin.String value="safeState"
+                ARG p0: CONST String type=kotlin.String value="safeReason"
+              ARG p0: CONST String type=kotlin.String value="strikes"
+            ARG p0: CONST String type=kotlin.String value="failure"
+          ARG p0: CONST String type=kotlin.String value="mainFailure"
+        ARG p0: CONST String type=kotlin.String value="movedAside"
+    COMPOSITE type=kotlin.Unit origin=null
+      WHEN type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=IF
+        BRANCH
+          if: GET_VAR 'next: kotlin.Boolean declared in io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController.reset$lambda$0$6' type=kotlin.Boolean origin=null
+          then: CALL 'public abstract fun putBoolean (p0: @[FlexibleNullability] kotlin.String?, p1: kotlin.Boolean): @[FlexibleNullability] android.content.SharedPreferences.Editor? declared in android.content.SharedPreferences.Editor' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+            ARG <this>: GET_VAR 'val edit: @[FlexibleNullability] android.content.SharedPreferences.Editor? [val] declared in io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController.reset$lambda$0$6' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+            ARG p0: CONST String type=kotlin.String value="workspaceRecovery"
+            ARG p1: CONST Boolean type=kotlin.Boolean value=true
+        BRANCH
+          if: CONST Boolean type=kotlin.Boolean value=true
+          then: CALL 'public abstract fun remove (p0: @[FlexibleNullability] kotlin.String?): @[FlexibleNullability] android.content.SharedPreferences.Editor? declared in android.content.SharedPreferences.Editor' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+            ARG <this>: GET_VAR 'val edit: @[FlexibleNullability] android.content.SharedPreferences.Editor? [val] declared in io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController.reset$lambda$0$6' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+            ARG p0: CONST String type=kotlin.String value="workspaceRecovery"
+      COMPOSITE type=kotlin.Unit origin=null
+    RETURN type=kotlin.Nothing from='private final fun reset$lambda$0$6 (this$0: io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController, next: kotlin.Boolean): kotlin.Boolean declared in io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController'
+      CALL 'public abstract fun commit (): kotlin.Boolean declared in android.content.SharedPreferences.Editor' type=kotlin.Boolean origin=null
+        ARG <this>: GET_VAR 'val edit: @[FlexibleNullability] android.content.SharedPreferences.Editor? [val] declared in io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController.reset$lambda$0$6' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+
+	at org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen.generate(FunctionCodegen.kt:61)
+	at org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen.generate$default(FunctionCodegen.kt:54)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen.generateMethodNode(ClassCodegen.kt:422)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen.generateMethod(ClassCodegen.kt:439)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen.generate(ClassCodegen.kt:168)
+	at org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory.generateFile(JvmIrCodegenFactory.kt:465)
+	at org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory.invokeCodegen(JvmIrCodegenFactory.kt:431)
+	at org.jetbrains.kotlin.cli.jvm.compiler.KotlinToJVMBytecodeCompiler.runCodegen$org_jetbrains_kotlin_cli_jvm(KotlinToJVMBytecodeCompiler.kt:387)
+	at org.jetbrains.kotlin.cli.pipeline.jvm.JvmBackendPipelinePhase.executePhase(JvmBackendPipelinePhase.kt:91)
+	at org.jetbrains.kotlin.cli.pipeline.jvm.JvmBackendPipelinePhase.executePhase(JvmBackendPipelinePhase.kt:28)
+	at org.jetbrains.kotlin.cli.pipeline.PipelinePhase.phaseBody(PipelinePhase.kt:63)
+	at org.jetbrains.kotlin.cli.pipeline.PipelinePhase.phaseBody(PipelinePhase.kt:53)
+	at org.jetbrains.kotlin.config.phaser.NamedCompilerPhase.invoke(CompilerPhase.kt:102)
+	at org.jetbrains.kotlin.backend.common.phaser.CompositePhase.invoke(PhaseBuilders.kt:22)
+	at org.jetbrains.kotlin.config.phaser.CompilerPhaseKt.invokeToplevel(CompilerPhase.kt:53)
+	at org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline.runPhasedPipeline(AbstractCliPipeline.kt:135)
+	at org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline.executeAndReturnPipeLineArtifact(AbstractCliPipeline.kt:89)
+	at org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline.executeAndReturnPipeLineArtifact$default(AbstractCliPipeline.kt:49)
+	at org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline.execute(AbstractCliPipeline.kt:40)
+	at org.jetbrains.kotlin.cli.jvm.K2JVMCompiler.doExecutePhased(K2JVMCompiler.kt:54)
+	at org.jetbrains.kotlin.cli.jvm.K2JVMCompiler.doExecutePhased(K2JVMCompiler.kt:45)
+	at org.jetbrains.kotlin.cli.common.CLICompiler.execImpl(CLICompiler.kt:94)
+	at org.jetbrains.kotlin.cli.common.CLICompiler.exec(CLICompiler.kt:366)
+	at org.jetbrains.kotlin.incremental.IncrementalJvmCompilerRunnerBase.runCompiler(IncrementalJvmCompilerRunnerBase.kt:211)
+	at org.jetbrains.kotlin.incremental.IncrementalJvmCompilerRunnerBase.runCompiler(IncrementalJvmCompilerRunnerBase.kt:53)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.doCompile(IncrementalCompilerRunner.kt:539)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileImpl(IncrementalCompilerRunner.kt:451)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileNonIncrementally(IncrementalCompilerRunner.kt:327)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compile(IncrementalCompilerRunner.kt:139)
+	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.execIncrementalCompiler(CompileServiceImpl.kt:782)
+	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.access$execIncrementalCompiler(CompileServiceImpl.kt:108)
+	at org.jetbrains.kotlin.daemon.CompileServiceImpl.compile(CompileServiceImpl.kt:2046)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:712)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:587)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:828)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:705)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:704)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: java.lang.OutOfMemoryError: GC overhead limit exceeded
+	at java.base/java.lang.StringLatin1.newString(StringLatin1.java:769)
+	at java.base/java.lang.StringBuilder.toString(StringBuilder.java:453)
+	at org.jetbrains.kotlin.ir.util.IrUtilsKt.getFqNameWhenAvailable(IrUtils.kt:277)
+	at org.jetbrains.kotlin.ir.types.IrTypeSystemContext.getClassFqNameUnsafe(IrTypeSystemContext.kt:516)
+	at org.jetbrains.kotlin.backend.jvm.mapping.IrTypeCheckerContextForTypeMapping.getClassFqNameUnsafe(IrTypeMapper.kt)
+	at org.jetbrains.kotlin.load.kotlin.TypeSignatureMappingKt.mapBuiltInType(typeSignatureMapping.kt:53)
+	at org.jetbrains.kotlin.types.AbstractTypeMapper.mapType(AbstractTypeMapper.kt:73)
+	at org.jetbrains.kotlin.types.AbstractTypeMapper.mapType(AbstractTypeMapper.kt:53)
+	at org.jetbrains.kotlin.backend.jvm.mapping.IrTypeMapper.mapType(IrTypeMapper.kt:154)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen$typeMapper$1.mapType(ClassCodegen.kt:99)
+	at org.jetbrains.kotlin.backend.jvm.mapping.IrTypeMapper.mapType$default(IrTypeMapper.kt:149)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.getAsmType(ExpressionCodegen.kt:185)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.getAsmType(ExpressionCodegen.kt:188)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.getOnStack(ExpressionCodegen.kt:196)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitConst(ExpressionCodegen.kt:914)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitConst(ExpressionCodegen.kt:141)
+	at org.jetbrains.kotlin.ir.expressions.IrConst.accept(IrConst.kt:22)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.gen(ExpressionCodegen.kt:215)
+	at org.jetbrains.kotlin.backend.jvm.codegen.IrCallGenerator.genValueAndPut(IrCallGenerator.kt:48)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitCall$handleParameter(ExpressionCodegen.kt:535)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitCall(ExpressionCodegen.kt:548)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitCall(ExpressionCodegen.kt:141)
+	at org.jetbrains.kotlin.ir.expressions.IrCall.accept(IrCall.kt:24)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.gen(ExpressionCodegen.kt:215)
+	at org.jetbrains.kotlin.backend.jvm.codegen.IrCallGenerator.genValueAndPut(IrCallGenerator.kt:48)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitCall$handleParameter(ExpressionCodegen.kt:535)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitCall(ExpressionCodegen.kt:548)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitCall(ExpressionCodegen.kt:141)
+	at org.jetbrains.kotlin.ir.expressions.IrCall.accept(IrCall.kt:24)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitVariable(ExpressionCodegen.kt:725)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitVariable(ExpressionCodegen.kt:141)
+	at org.jetbrains.kotlin.ir.declarations.IrVariable.accept(IrVariable.kt:36)
+
+java.lang.RuntimeException: java.lang.RuntimeException: Exception while generating code for:
+FUN LOCAL_FUNCTION_FOR_LAMBDA name:reset$lambda$0$6 visibility:private modality:FINAL returnType:kotlin.Boolean
+  VALUE_PARAMETER BOUND_VALUE_PARAMETER kind:Regular name:this$0 index:0 type:io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController
+  VALUE_PARAMETER kind:Regular name:next index:1 type:kotlin.Boolean
+  BLOCK_BODY
+    VAR name:edit type:@[FlexibleNullability] android.content.SharedPreferences.Editor? [val]
+      CALL 'public abstract fun remove (p0: @[FlexibleNullability] kotlin.String?): @[FlexibleNullability] android.content.SharedPreferences.Editor? declared in android.content.SharedPreferences.Editor' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+        ARG <this>: CALL 'public abstract fun remove (p0: @[FlexibleNullability] kotlin.String?): @[FlexibleNullability] android.content.SharedPreferences.Editor? declared in android.content.SharedPreferences.Editor' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+          ARG <this>: CALL 'public abstract fun remove (p0: @[FlexibleNullability] kotlin.String?): @[FlexibleNullability] android.content.SharedPreferences.Editor? declared in android.content.SharedPreferences.Editor' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+            ARG <this>: CALL 'public abstract fun remove (p0: @[FlexibleNullability] kotlin.String?): @[FlexibleNullability] android.content.SharedPreferences.Editor? declared in android.content.SharedPreferences.Editor' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+              ARG <this>: CALL 'public abstract fun remove (p0: @[FlexibleNullability] kotlin.String?): @[FlexibleNullability] android.content.SharedPreferences.Editor? declared in android.content.SharedPreferences.Editor' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+                ARG <this>: CALL 'public abstract fun remove (p0: @[FlexibleNullability] kotlin.String?): @[FlexibleNullability] android.content.SharedPreferences.Editor? declared in android.content.SharedPreferences.Editor' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+                  ARG <this>: CALL 'public abstract fun edit (): @[FlexibleNullability] android.content.SharedPreferences.Editor? declared in android.content.SharedPreferences' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+                    ARG <this>: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:prefs type:@[FlexibleNullability] android.content.SharedPreferences? visibility:private [final]' type=@[FlexibleNullability] android.content.SharedPreferences? origin=null
+                      receiver: GET_VAR 'this$0: io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController declared in io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController.reset$lambda$0$6' type=io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController origin=null
+                  ARG p0: CONST String type=kotlin.String value="safeState"
+                ARG p0: CONST String type=kotlin.String value="safeReason"
+              ARG p0: CONST String type=kotlin.String value="strikes"
+            ARG p0: CONST String type=kotlin.String value="failure"
+          ARG p0: CONST String type=kotlin.String value="mainFailure"
+        ARG p0: CONST String type=kotlin.String value="movedAside"
+    COMPOSITE type=kotlin.Unit origin=null
+      WHEN type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=IF
+        BRANCH
+          if: GET_VAR 'next: kotlin.Boolean declared in io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController.reset$lambda$0$6' type=kotlin.Boolean origin=null
+          then: CALL 'public abstract fun putBoolean (p0: @[FlexibleNullability] kotlin.String?, p1: kotlin.Boolean): @[FlexibleNullability] android.content.SharedPreferences.Editor? declared in android.content.SharedPreferences.Editor' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+            ARG <this>: GET_VAR 'val edit: @[FlexibleNullability] android.content.SharedPreferences.Editor? [val] declared in io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController.reset$lambda$0$6' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+            ARG p0: CONST String type=kotlin.String value="workspaceRecovery"
+            ARG p1: CONST Boolean type=kotlin.Boolean value=true
+        BRANCH
+          if: CONST Boolean type=kotlin.Boolean value=true
+          then: CALL 'public abstract fun remove (p0: @[FlexibleNullability] kotlin.String?): @[FlexibleNullability] android.content.SharedPreferences.Editor? declared in android.content.SharedPreferences.Editor' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+            ARG <this>: GET_VAR 'val edit: @[FlexibleNullability] android.content.SharedPreferences.Editor? [val] declared in io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController.reset$lambda$0$6' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+            ARG p0: CONST String type=kotlin.String value="workspaceRecovery"
+      COMPOSITE type=kotlin.Unit origin=null
+    RETURN type=kotlin.Nothing from='private final fun reset$lambda$0$6 (this$0: io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController, next: kotlin.Boolean): kotlin.Boolean declared in io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController'
+      CALL 'public abstract fun commit (): kotlin.Boolean declared in android.content.SharedPreferences.Editor' type=kotlin.Boolean origin=null
+        ARG <this>: GET_VAR 'val edit: @[FlexibleNullability] android.content.SharedPreferences.Editor? [val] declared in io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController.reset$lambda$0$6' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+
+	at org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen.generate(FunctionCodegen.kt:61)
+	at org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen.generate$default(FunctionCodegen.kt:54)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen.generateMethodNode(ClassCodegen.kt:422)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen.generateMethod(ClassCodegen.kt:439)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen.generate(ClassCodegen.kt:168)
+	at org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory.generateFile(JvmIrCodegenFactory.kt:465)
+	at org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory.invokeCodegen(JvmIrCodegenFactory.kt:431)
+	at org.jetbrains.kotlin.cli.jvm.compiler.KotlinToJVMBytecodeCompiler.runCodegen$org_jetbrains_kotlin_cli_jvm(KotlinToJVMBytecodeCompiler.kt:387)
+	at org.jetbrains.kotlin.cli.pipeline.jvm.JvmBackendPipelinePhase.executePhase(JvmBackendPipelinePhase.kt:91)
+	at org.jetbrains.kotlin.cli.pipeline.jvm.JvmBackendPipelinePhase.executePhase(JvmBackendPipelinePhase.kt:28)
+	at org.jetbrains.kotlin.cli.pipeline.PipelinePhase.phaseBody(PipelinePhase.kt:63)
+	at org.jetbrains.kotlin.cli.pipeline.PipelinePhase.phaseBody(PipelinePhase.kt:53)
+	at org.jetbrains.kotlin.config.phaser.NamedCompilerPhase.invoke(CompilerPhase.kt:102)
+	at org.jetbrains.kotlin.backend.common.phaser.CompositePhase.invoke(PhaseBuilders.kt:22)
+	at org.jetbrains.kotlin.config.phaser.CompilerPhaseKt.invokeToplevel(CompilerPhase.kt:53)
+	at org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline.runPhasedPipeline(AbstractCliPipeline.kt:135)
+	at org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline.executeAndReturnPipeLineArtifact(AbstractCliPipeline.kt:89)
+	at org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline.executeAndReturnPipeLineArtifact$default(AbstractCliPipeline.kt:49)
+	at org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline.execute(AbstractCliPipeline.kt:40)
+	at org.jetbrains.kotlin.cli.jvm.K2JVMCompiler.doExecutePhased(K2JVMCompiler.kt:54)
+	at org.jetbrains.kotlin.cli.jvm.K2JVMCompiler.doExecutePhased(K2JVMCompiler.kt:45)
+	at org.jetbrains.kotlin.cli.common.CLICompiler.execImpl(CLICompiler.kt:94)
+	at org.jetbrains.kotlin.cli.common.CLICompiler.exec(CLICompiler.kt:366)
+	at org.jetbrains.kotlin.incremental.IncrementalJvmCompilerRunnerBase.runCompiler(IncrementalJvmCompilerRunnerBase.kt:211)
+	at org.jetbrains.kotlin.incremental.IncrementalJvmCompilerRunnerBase.runCompiler(IncrementalJvmCompilerRunnerBase.kt:53)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.doCompile(IncrementalCompilerRunner.kt:539)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileImpl(IncrementalCompilerRunner.kt:451)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileNonIncrementally(IncrementalCompilerRunner.kt:327)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compile(IncrementalCompilerRunner.kt:139)
+	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.execIncrementalCompiler(CompileServiceImpl.kt:782)
+	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.access$execIncrementalCompiler(CompileServiceImpl.kt:108)
+	at org.jetbrains.kotlin.daemon.CompileServiceImpl.compile(CompileServiceImpl.kt:2046)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:712)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:587)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:828)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:705)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:704)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: java.lang.OutOfMemoryError: GC overhead limit exceeded
+	at java.base/java.lang.StringLatin1.newString(StringLatin1.java:769)
+	at java.base/java.lang.StringBuilder.toString(StringBuilder.java:453)
+	at org.jetbrains.kotlin.ir.util.IrUtilsKt.getFqNameWhenAvailable(IrUtils.kt:277)
+	at org.jetbrains.kotlin.ir.types.IrTypeSystemContext.getClassFqNameUnsafe(IrTypeSystemContext.kt:516)
+	at org.jetbrains.kotlin.backend.jvm.mapping.IrTypeCheckerContextForTypeMapping.getClassFqNameUnsafe(IrTypeMapper.kt)
+	at org.jetbrains.kotlin.load.kotlin.TypeSignatureMappingKt.mapBuiltInType(typeSignatureMapping.kt:53)
+	at org.jetbrains.kotlin.types.AbstractTypeMapper.mapType(AbstractTypeMapper.kt:73)
+	at org.jetbrains.kotlin.types.AbstractTypeMapper.mapType(AbstractTypeMapper.kt:53)
+	at org.jetbrains.kotlin.backend.jvm.mapping.IrTypeMapper.mapType(IrTypeMapper.kt:154)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen$typeMapper$1.mapType(ClassCodegen.kt:99)
+	at org.jetbrains.kotlin.backend.jvm.mapping.IrTypeMapper.mapType$default(IrTypeMapper.kt:149)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.getAsmType(ExpressionCodegen.kt:185)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.getAsmType(ExpressionCodegen.kt:188)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.getOnStack(ExpressionCodegen.kt:196)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitConst(ExpressionCodegen.kt:914)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitConst(ExpressionCodegen.kt:141)
+	at org.jetbrains.kotlin.ir.expressions.IrConst.accept(IrConst.kt:22)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.gen(ExpressionCodegen.kt:215)
+	at org.jetbrains.kotlin.backend.jvm.codegen.IrCallGenerator.genValueAndPut(IrCallGenerator.kt:48)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitCall$handleParameter(ExpressionCodegen.kt:535)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitCall(ExpressionCodegen.kt:548)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitCall(ExpressionCodegen.kt:141)
+	at org.jetbrains.kotlin.ir.expressions.IrCall.accept(IrCall.kt:24)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.gen(ExpressionCodegen.kt:215)
+	at org.jetbrains.kotlin.backend.jvm.codegen.IrCallGenerator.genValueAndPut(IrCallGenerator.kt:48)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitCall$handleParameter(ExpressionCodegen.kt:535)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitCall(ExpressionCodegen.kt:548)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitCall(ExpressionCodegen.kt:141)
+	at org.jetbrains.kotlin.ir.expressions.IrCall.accept(IrCall.kt:24)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitVariable(ExpressionCodegen.kt:725)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitVariable(ExpressionCodegen.kt:141)
+	at org.jetbrains.kotlin.ir.declarations.IrVariable.accept(IrVariable.kt:36)
+
+	at org.jetbrains.kotlin.buildtools.internal.KotlinLoggerMessageCollectorAdapter.report(KotlinLoggerMessageCollectorAdapter.kt:33)
+	at org.jetbrains.kotlin.cli.common.messages.MessageCollector.report$default(MessageCollector.kt:12)
+	at org.jetbrains.kotlin.daemon.client.BasicCompilerServicesWithResultsFacadeServerKt.reportFromDaemon(BasicCompilerServicesWithResultsFacadeServer.kt:58)
+	at org.jetbrains.kotlin.daemon.client.BasicCompilerServicesWithResultsFacadeServer.report(BasicCompilerServicesWithResultsFacadeServer.kt:37)
+	at org.jetbrains.kotlin.buildtools.internal.BtaCompilerServicesWithResultsFacade.report(BaseCompilationOperationImpl.kt:365)
+	at jdk.internal.reflect.GeneratedMethodAccessor459.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:712)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:587)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:828)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:705)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:704)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileArm64DebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Not enough memory to run compilation. Try to increase it via 'gradle.properties':
+     kotlin.daemon.jvmargs=-Xmx<size>
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 9m 36s
+[=========                              ] 25%                                   
+Running Gradle task 'assembleArm64Debug'...                       577.8s
+Gradle task assembleArm64Debug failed with exit code 1
