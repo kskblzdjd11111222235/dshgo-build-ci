@@ -85,7 +85,6 @@ jobs:
                '        gradlePluginPortal()\n        google()\n        mavenCentral()\n    }\n}\n\n' + s)
           p.write_text(s, encoding='utf-8')
           print('patched', p)
-          print(s[:800])
           PY
 
       - name: 准备工具链
@@ -106,31 +105,26 @@ jobs:
           fi
           df -h /
 
-      - name: 核对 tawcroot 要的 NDK
-        working-directory: dsh-go
-        run: |
-          set -o pipefail
-          {
-            TAWC_NDK=$(python3 -c "import json;print(json.load(open('runtime/tawcroot/source.json'))['ndkVersion'])")
-            echo "tawcroot pins NDK $TAWC_NDK"
-            export ANDROID_HOME="$DEV_ROOT/android-sdk"
-            export ANDROID_SDK_ROOT="$DEV_ROOT/android-sdk"
-            if [ ! -f "$ANDROID_HOME/ndk/$TAWC_NDK/source.properties" ]; then
-              "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" "ndk;$TAWC_NDK"
-            fi
-            grep -E 'Pkg.Revision' "$ANDROID_HOME/ndk/$TAWC_NDK/source.properties"
-          } 2>&1 | grep -vE '^ *\[=*|^ *[0-9]+%|Downloading|Unzipping' | tee /tmp/log-ndk.txt
-          echo "ANDROID_NDK_HOME=$DEV_ROOT/android-sdk/ndk/$TAWC_NDK" >> "$GITHUB_ENV"
-
       - name: 构建 arm64 运行时
         working-directory: dsh-go
         run: |
+          export ANDROID_HOME="$DEV_ROOT/android-sdk"
+          export ANDROID_SDK_ROOT="$DEV_ROOT/android-sdk"
+          TAWC_NDK=$(python3 -c "import json;print(json.load(open('runtime/tawcroot/source.json'))['ndkVersion'])")
+          export ANDROID_NDK_HOME="$DEV_ROOT/android-sdk/ndk/$TAWC_NDK"
           if bash runtime/build-runtime.sh arm64-v8a > /tmp/log-runtime.txt 2>&1; then
             tail -12 /tmp/log-runtime.txt
           else
             tail -150 /tmp/log-runtime.txt; exit 1
           fi
-          df -h /
+          ls -lh runtime/out/arm64-v8a/assets/runtime/
+
+      - name: 内置工具台与预设代理
+        run: |
+          set -o pipefail
+          python3 ci/inject-rootfs.py dsh-go/runtime/out/arm64-v8a tc 2>&1 | tee /tmp/log-inject.txt
+          ls -lh dsh-go/runtime/out/arm64-v8a/assets/runtime/rootfs-arm64-v8a.tar.xz
+          tar tJf dsh-go/runtime/out/arm64-v8a/assets/runtime/rootfs-arm64-v8a.tar.xz | grep -E 'tool-console|custom-acp'
 
       - name: 放宽 Gradle/Kotlin 内存
         working-directory: dsh-go
@@ -195,13 +189,13 @@ jobs:
           gh release create "build-${{ github.run_number }}" out/*.apk \
             --repo "${{ github.repository }}" \
             --title "插件测试 build ${{ github.run_number }}" \
-            --notes "fork of ccch1mneyyy/dsh-go, AGPL-3.0, modified name/icon" || true
+            --notes "内置工具台 + 预设自定义代理 + 运行日志；fork of ccch1mneyyy/dsh-go, AGPL-3.0" || true
 
       - name: 始终把日志提交回仓库
         if: always()
         run: |
           mkdir -p logs
-          for f in /tmp/log-brand.txt /tmp/log-clone.txt /tmp/log-flutterpatch.txt /tmp/log-setup.txt /tmp/log-ndk.txt /tmp/log-runtime.txt /tmp/log-apk.txt; do
+          for f in /tmp/log-brand.txt /tmp/log-clone.txt /tmp/log-flutterpatch.txt /tmp/log-setup.txt /tmp/log-runtime.txt /tmp/log-inject.txt /tmp/log-apk.txt; do
             [ -f "$f" ] && grep -vE '^ *% Total|^ *[0-9]+ +[0-9]+ +[0-9]+ +[0-9]+' "$f" > "logs/$(basename "$f" .txt)-run${{ github.run_number }}.txt"
           done
           git config user.name 'dshgo-ci'
