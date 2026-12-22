@@ -1,0 +1,3 @@
+[inject] rootfs 201332972 -> 201339224 字节，耗时 107s
+[inject] 新增：工具台 3 个脚本 + custom-acp.json；entries dir+3 file+4
+[inject] rootfsSha256=f6c6e6d2a037f94404ef3ad865459190bcbacb9be091d0de2a12a2bb3a8cccaa
