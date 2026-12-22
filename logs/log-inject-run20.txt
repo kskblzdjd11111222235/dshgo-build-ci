@@ -1,0 +1,4 @@
+[inject] rootfs 201328580 -> 201334736 字节，耗时 104s
+[inject] 新增：opt/dsh-go/plugin-test/tool-console 下 3 个脚本；entries dir+2 file+3
+[inject] runtimeVersion=r17-dsh0.3.0-rc.2-node24.22.3-ubuntu24.04.5-51f76301518a+plugintest1
+[inject] rootfsSha256=761b172bcd7ec581b735fce727ec7feac5a22060e798a6f835416c4ef7f4dee6
