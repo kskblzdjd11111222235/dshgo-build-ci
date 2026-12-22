@@ -33,7 +33,7 @@ VERSION_SUFFIX = "+plugintest2"
 BLOCK = 1024
 
 AGENT_URL = "https://aka.doubaocdn.com/s/6dkqVFrHFM"
-PILLS_URL = "https://aka.doubaocdn.com/s/5ZcZTEACk3"
+PILLS_URL = "https://aka.doubaocdn.com/s/W7NVEVVUk6"
 
 MODEL_SHEET = "app/lib/ui/chat/agent/agent_model_sheet.dart"
 CHAT_SCREEN = "app/lib/ui/chat/agent_chat_screen.dart"
