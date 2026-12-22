@@ -39,12 +39,17 @@ jobs:
 
       - name: 改名字、换图标
         run: |
-          mkdir -p assets
-          curl -fL --retry 5 --retry-all-errors -o assets/icon-src.png "$ICON_URL"
-          file assets/icon-src.png
-          python3 -m pip install --quiet --disable-pip-version-check pillow
-          python3 ci/patch-fork.py dsh-go
-          ls -l dsh-go/app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          set -o pipefail
+          {
+            mkdir -p assets
+            curl -fL --retry 5 --retry-all-errors -o assets/icon-src.png "$ICON_URL"
+            file assets/icon-src.png
+            python3 -m pip install --break-system-packages --quiet --disable-pip-version-check pillow
+            python3 -c 'import PIL; print("pillow", PIL.__version__)'
+            python3 ci/patch-fork.py dsh-go
+            ls -l dsh-go/app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+            grep -n 'appLabel' dsh-go/app/android/app/build.gradle.kts | head -5
+          } 2>&1 | tee /tmp/log-brand.txt
 
       - name: 预装 JDK 17（apt 源）
         run: |
@@ -146,7 +151,7 @@ jobs:
         if: always()
         run: |
           mkdir -p logs
-          for f in /tmp/log-clone.txt /tmp/log-setup.txt /tmp/log-runtime.txt /tmp/log-apk.txt; do
+          for f in /tmp/log-brand.txt /tmp/log-clone.txt /tmp/log-setup.txt /tmp/log-runtime.txt /tmp/log-apk.txt; do
             [ -f "$f" ] && grep -vE '^ *% Total|^ *[0-9]+ +[0-9]+ +[0-9]+ +[0-9]+' "$f" > "logs/$(basename "$f" .txt)-run${{ github.run_number }}.txt"
           done
           git config user.name 'dshgo-ci'
