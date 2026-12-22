@@ -1,0 +1,4 @@
+dsh-go 2.2.0 (12222327, 2026-12-22 23:27 UTC+8) · release · arm64 · side (dsh_app.test)
+runtime verified: arm64 (arm64-v8a), schema 1, 5 files
+tawcroot build failed: needs NDK 28.2.13676358
+build-apk: tawcroot: libtawcroot.so did not build
