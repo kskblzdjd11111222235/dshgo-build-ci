@@ -1,0 +1,18 @@
+[fetch] agent.mjs 14387 B
+[fetch] console_pills.dart.txt 7144 B
+Traceback (most recent call last):
+  File "/home/runner/work/dshgo-build-ci/dshgo-build-ci/ci/inject-rootfs.py", line 247, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/dshgo-build-ci/dshgo-build-ci/ci/inject-rootfs.py", line 184, in main
+    patch_dart(repo, tool_console_dir)
+  File "/home/runner/work/dshgo-build-ci/dshgo-build-ci/ci/inject-rootfs.py", line 88, in patch_dart
+    sheet = model_sheet.read_text(encoding="utf-8")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/dshgo-build-ci/dshgo-build-ci/app/lib/ui/chat/agent/agent_model_sheet.dart'
