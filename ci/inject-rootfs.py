@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把工具台脚本塞进运行时镜像。
+"""把工具台脚本塞进运行时镜像，顺便给 App 加两个输入框小件。
 
 为什么不能简单地往 .tar.xz 末尾接一个流：tar 以两块 1024 字节的零块表示结束，
 后面接的东西任何 tar 实现都会当成"归档外"直接忽略。所以只能：
@@ -7,6 +7,9 @@
 
 脚本落在 opt/dsh-go/plugin-test/tool-console/：opt/dsh-go 是 installer 升级时
 会整体替换的 ENGINE_PATHS 之一，所以升级也拿得到；放 /root 下无效，用户家目录不重建。
+
+这个步骤在 Flutter 打包之前跑，所以顺手把两个 UI 小件也在这里补进 Dart 源码：
+「对面」身份开关 + 工具弹窗。它们的内容从 CDN 取，避免在仓库里存两份。
 
 用法：
   python3 ci/inject-rootfs.py <runtime-out-dir> <tool-console-dir>
@@ -16,16 +19,51 @@ import hashlib
 import io
 import json
 import os
+import pathlib
 import subprocess
 import sys
 import tarfile
 import tempfile
 import time
+import urllib.request
 
 TARGET_DIR = "opt/dsh-go/plugin-test/tool-console"
 SCRIPTS = ["agent.mjs", "mcp.mjs", "log.mjs"]
-VERSION_SUFFIX = "+plugintest1"
+VERSION_SUFFIX = "+plugintest2"
 BLOCK = 1024
+
+AGENT_URL = "https://aka.doubaocdn.com/s/6dkqVFrHFM"
+PILLS_URL = "https://aka.doubaocdn.com/s/5ZcZTEACk3"
+
+MODEL_SHEET = "app/lib/ui/chat/agent/agent_model_sheet.dart"
+CHAT_SCREEN = "app/lib/ui/chat/agent_chat_screen.dart"
+OLD_FOOTER = "footer: composerOpens ? const AgentComposerModelPill() : null,"
+NEW_FOOTER = """footer: composerOpens
+                        ? Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const AgentComposerModelPill(),
+                              const SizedBox(width: 6),
+                              const AgentPeerSpeakPill(),
+                              const SizedBox(width: 6),
+                              AgentToolsPill(controller: _input),
+                            ],
+                          )
+                        : null,"""
+SEND_ANCHOR = "    setState(() => _drafts = const []);"
+SEND_MARKER = ("    if (peerSpeakOn.value) sendText = '$peerSpeakMark$sendText';\n"
+               "    setState(() => _drafts = const []);")
+
+
+def fetch(url, dest):
+    if "__" in url:
+        print(f"[fetch] 跳过（URL 还没配置）：{dest}")
+        return False
+    with urllib.request.urlopen(url, timeout=60) as response:
+        data = response.read()
+    pathlib.Path(dest).write_bytes(data)
+    print(f"[fetch] {os.path.basename(dest)} {len(data)} B")
+    return True
 
 
 def sha256_file(path, block=1 << 20):
@@ -34,6 +72,46 @@ def sha256_file(path, block=1 << 20):
         for chunk in iter(lambda: handle.read(block), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def patch_dart(repo, tool_console_dir):
+    """把两个小件补进 Dart 源码；顺手把新的工具台脚本换掉 tc/agent.mjs。"""
+    agent_dest = os.path.join(tool_console_dir, "agent.mjs")
+    fetch(AGENT_URL, agent_dest)
+
+    pills = pathlib.Path(tool_console_dir).with_name("console_pills.dart.txt")
+    if not fetch(PILLS_URL, str(pills)):
+        print("[dart] 没有 pills 片段，跳过 UI 小件")
+        return
+
+    model_sheet = pathlib.Path(repo) / MODEL_SHEET
+    sheet = model_sheet.read_text(encoding="utf-8")
+    if "AgentPeerSpeakPill" in sheet:
+        print("[dart] 已经加过小件，跳过")
+        return
+    if "import 'dart:convert';" not in sheet:
+        sheet = sheet.replace("import 'dart:async';", "import 'dart:async';\nimport 'dart:convert';", 1)
+    if "guest_fs.dart" not in sheet:
+        anchor_import = "import '../../../feel/feel.dart';"
+        if anchor_import not in sheet:
+            raise SystemExit("[dart] agent_model_sheet.dart 导入锚点缺失")
+        sheet = sheet.replace(anchor_import, "import '../../../share_code/guest_fs.dart';\n" + anchor_import, 1)
+    sheet = sheet.rstrip("\n") + "\n\n" + pills.read_text(encoding="utf-8")
+    model_sheet.write_text(sheet, encoding="utf-8")
+
+    chat_path = pathlib.Path(repo) / CHAT_SCREEN
+    chat = chat_path.read_text(encoding="utf-8")
+    if "AgentPeerSpeakPill" in chat:
+        print("[dart] 输入框小件已经挂过，跳过")
+    elif OLD_FOOTER in chat:
+        chat = chat.replace(OLD_FOOTER, NEW_FOOTER, 1)
+        if SEND_ANCHOR not in chat:
+            raise SystemExit("[dart] 找不到发送分支，拒绝继续打包")
+        chat = chat.replace(SEND_ANCHOR, SEND_MARKER, 1)
+        chat_path.write_text(chat, encoding="utf-8")
+        print("[dart] 已挂上「对面」开关与工具弹窗，并对对面身份打隐形标记")
+    else:
+        raise SystemExit("[dart] footer 结构和预期不符，拒绝继续打包")
 
 
 def build_additions(tool_console_dir):
@@ -101,6 +179,10 @@ def main():
         return 2
     out_dir, tool_console_dir = sys.argv[1], sys.argv[2]
 
+    # <repo>/dsh-go/runtime/out/arm64-v8a -> <repo>
+    repo = os.path.abspath(os.path.join(out_dir, "..", "..", "..", ".."))
+    patch_dart(repo, tool_console_dir)
+
     assets = os.path.join(out_dir, "assets", "runtime")
     manifest_path = os.path.join(assets, "manifest.json")
     with open(manifest_path, encoding="utf-8") as handle:
@@ -144,8 +226,9 @@ def main():
 
     # 版本号必须变：installer 用 runtimeVersion 判断"已是最新"，
     # 不变就完全跳过解包，塞进去的文件永远到不了手机。
-    if not manifest["runtimeVersion"].endswith(VERSION_SUFFIX):
-        manifest["runtimeVersion"] += VERSION_SUFFIX
+    base = manifest["runtimeVersion"].split("+")[0]
+    if not base.endswith(VERSION_SUFFIX):
+        manifest["runtimeVersion"] = base + VERSION_SUFFIX
 
     with open(manifest_path, "w", encoding="utf-8") as handle:
         json.dump(manifest, handle, ensure_ascii=False, indent=2)
