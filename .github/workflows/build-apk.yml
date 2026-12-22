@@ -3,6 +3,9 @@ name: build-apk
 on:
   push:
     branches: [main]
+    # 日志回写也走 main，不排除的话每轮构建会再触发一轮，无限套娃
+    paths-ignore:
+      - 'logs/**'
   workflow_dispatch:
 
 permissions:
@@ -119,12 +122,12 @@ jobs:
           fi
           ls -lh runtime/out/arm64-v8a/assets/runtime/
 
-      - name: 内置工具台与预设代理
+      - name: 内置工具台脚本
         run: |
           set -o pipefail
           python3 ci/inject-rootfs.py dsh-go/runtime/out/arm64-v8a tc 2>&1 | tee /tmp/log-inject.txt
           ls -lh dsh-go/runtime/out/arm64-v8a/assets/runtime/rootfs-arm64-v8a.tar.xz
-          tar tJf dsh-go/runtime/out/arm64-v8a/assets/runtime/rootfs-arm64-v8a.tar.xz | grep -E 'tool-console|custom-acp'
+          tar tJf dsh-go/runtime/out/arm64-v8a/assets/runtime/rootfs-arm64-v8a.tar.xz | grep -E 'plugin-test'
 
       - name: 放宽 Gradle/Kotlin 内存
         working-directory: dsh-go
@@ -189,7 +192,7 @@ jobs:
           gh release create "build-${{ github.run_number }}" out/*.apk \
             --repo "${{ github.repository }}" \
             --title "插件测试 build ${{ github.run_number }}" \
-            --notes "内置工具台 + 预设自定义代理 + 运行日志；fork of ccch1mneyyy/dsh-go, AGPL-3.0" || true
+            --notes "内置工具台 + 运行日志；fork of ccch1mneyyy/dsh-go, AGPL-3.0" || true
 
       - name: 始终把日志提交回仓库
         if: always()
