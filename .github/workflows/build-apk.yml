@@ -5,6 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+  issues: write
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -25,8 +29,11 @@ jobs:
 
       - name: 拉取上游源码
         run: |
-          git clone --depth 1 --branch main https://github.com/ccch1mneyyy/dsh-go.git dsh-go
-          du -sh dsh-go
+          if git clone --depth 1 --branch main https://github.com/ccch1mneyyy/dsh-go.git dsh-go > /tmp/log-clone.txt 2>&1; then
+            tail -5 /tmp/log-clone.txt; du -sh dsh-go
+          else
+            tail -50 /tmp/log-clone.txt; exit 1
+          fi
 
       - name: 准备工具链（跳过模拟器镜像）
         working-directory: dsh-go
@@ -57,7 +64,6 @@ jobs:
       - name: 打包 APK（debug arm64）
         working-directory: dsh-go
         run: |
-          set -o pipefail
           source tooling/env.sh
           if bash tooling/build-apk.sh --debug --no-star --no-companion -f arm64 > /tmp/log-apk.txt 2>&1; then
             tail -40 /tmp/log-apk.txt
@@ -89,21 +95,17 @@ jobs:
           gh release create "build-${{ github.run_number }}" out/*.apk \
             --repo "${{ github.repository }}" \
             --title "build ${{ github.run_number }}" \
-            --notes "upstream ccch1mneyyy/dsh-go @ ${{ github.sha }} (unmodified source, AGPL-3.0)" || true
+            --notes "upstream ccch1mneyyy/dsh-go (unmodified source, AGPL-3.0)" || true
 
-      - name: 失败时把日志贴成 issue
-        if: failure()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: 始终把日志提交回仓库便于排查
+        if: always()
         run: |
-          {
-            echo '构建失败，下面是各阶段日志尾部。'
-            echo ''
-            echo '```'
-            for f in /tmp/log-setup.txt /tmp/log-runtime.txt /tmp/log-apk.txt; do
-              echo "===== $f ====="
-              tail -c 3000 "$f" 2>/dev/null || echo '(missing)'
-            done
-            echo '```'
-          } > /tmp/body.md
-          gh issue create --repo "${{ github.repository }}" --title "build failed #${{ github.run_number }}" --body-file /tmp/body.md || true
+          mkdir -p logs
+          for f in /tmp/log-clone.txt /tmp/log-setup.txt /tmp/log-runtime.txt /tmp/log-apk.txt; do
+            [ -f "$f" ] && cp "$f" "logs/$(basename "$f" .txt)-run${{ github.run_number }}.txt"
+          done
+          git config user.name 'dshgo-ci'
+          git config user.email 'ci@users.noreply.github.com'
+          git add logs || true
+          git commit -m "logs: run ${{ github.run_number }} (${{ job.status }})" || true
+          git push origin HEAD:main || true
