@@ -18,6 +18,7 @@ jobs:
       GRADLE_OPTS: -Xmx1024m -Dorg.gradle.vfs.watch=false
       FLUTTER_VERSION: 3.47.7
       ICON_URL: https://aka.doubaocdn.com/s/CBUp3ZiI8L
+      TAWC_NDK: 27.3.13750724
     steps:
       - uses: actions/checkout@v4
 
@@ -25,7 +26,7 @@ jobs:
         run: |
           free -h || true
           df -h /
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+          sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
           sudo apt-get clean || true
           df -h /
 
@@ -45,9 +46,7 @@ jobs:
             curl -fL --retry 5 --retry-all-errors -o assets/icon-src.png "$ICON_URL"
             file assets/icon-src.png
             python3 -m pip install --break-system-packages --quiet --disable-pip-version-check pillow
-            python3 -c 'import PIL; print("pillow", PIL.__version__)'
             python3 ci/patch-fork.py dsh-go
-            ls -l dsh-go/app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
             grep -n 'appLabel' dsh-go/app/android/app/build.gradle.kts | head -5
           } 2>&1 | tee /tmp/log-brand.txt
 
@@ -74,7 +73,7 @@ jobs:
           python3 - <<'PY'
           p = 'tooling/setup-toolchain.sh'
           s = open(p).read()
-          s = s.replace('"emulator" "$SYSTEM_IMAGE"', '').replace('"emulator"', '')
+          s = s.replace('"emulator" "$SYSTEM_IMAGE"', '')
           s = s.replace('https://storage.flutter-io.cn', 'https://storage.googleapis.com')
           s = s.replace('https://pub.flutter-io.cn', 'https://pub.dev')
           open(p, 'w').write(s)
@@ -85,6 +84,19 @@ jobs:
             grep -vE '^ *%|^ *[0-9]+ +[0-9]' /tmp/log-setup.txt | tail -60; exit 1
           fi
           df -h /
+
+      - name: 装 tawcroot 用的 NDK
+        working-directory: dsh-go
+        run: |
+          set -o pipefail
+          {
+            export ANDROID_HOME="$DEV_ROOT/android-sdk"
+            export ANDROID_SDK_ROOT="$DEV_ROOT/android-sdk"
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" "ndk;$TAWC_NDK"
+            ls -d "$ANDROID_HOME/ndk/$TAWC_NDK"
+            grep -E 'Pkg.Revision' "$ANDROID_HOME/ndk/$TAWC_NDK/source.properties"
+          } 2>&1 | grep -vE '^ *\[=*|^ *[0-9]+%' | tee /tmp/log-ndk.txt
+          echo "ANDROID_NDK_HOME=$DEV_ROOT/android-sdk/ndk/$TAWC_NDK" >> "$GITHUB_ENV"
 
       - name: 构建 arm64 运行时
         working-directory: dsh-go
@@ -115,6 +127,11 @@ jobs:
         working-directory: dsh-go
         run: |
           source tooling/env.sh
+          export ANDROID_HOME="$DEV_ROOT/android-sdk"
+          export ANDROID_SDK_ROOT="$DEV_ROOT/android-sdk"
+          export ANDROID_NDK_HOME="$DEV_ROOT/android-sdk/ndk/$TAWC_NDK"
+          echo "sdk.dir=$DEV_ROOT/android-sdk" > app/android/local.properties
+          echo "ndk.dir=$DEV_ROOT/android-sdk/ndk/$TAWC_NDK" >> app/android/local.properties
           if bash tooling/build-apk.sh --release --side --no-companion -f arm64 > /tmp/log-apk.txt 2>&1; then
             tail -40 /tmp/log-apk.txt
           else
@@ -151,7 +168,7 @@ jobs:
         if: always()
         run: |
           mkdir -p logs
-          for f in /tmp/log-brand.txt /tmp/log-clone.txt /tmp/log-setup.txt /tmp/log-runtime.txt /tmp/log-apk.txt; do
+          for f in /tmp/log-brand.txt /tmp/log-clone.txt /tmp/log-setup.txt /tmp/log-ndk.txt /tmp/log-runtime.txt /tmp/log-apk.txt; do
             [ -f "$f" ] && grep -vE '^ *% Total|^ *[0-9]+ +[0-9]+ +[0-9]+ +[0-9]+' "$f" > "logs/$(basename "$f" .txt)-run${{ github.run_number }}.txt"
           done
           git config user.name 'dshgo-ci'
