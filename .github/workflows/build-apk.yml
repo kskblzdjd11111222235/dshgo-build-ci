@@ -33,6 +33,7 @@ jobs:
         run: |
           if git clone --depth 1 --branch main https://github.com/ccch1mneyyy/dsh-go.git dsh-go > /tmp/log-clone.txt 2>&1; then
             du -sh dsh-go
+            grep -n 'aliyun' dsh-go/app/android/settings.gradle.kts | head -3
           else
             tail -50 /tmp/log-clone.txt; exit 1
           fi
@@ -110,32 +111,6 @@ jobs:
           fi
           df -h /
 
-      - name: 配 Maven 镜像（绕 429）
-        run: |
-          mkdir -p "$HOME/.gradle"
-          cat > "$HOME/.gradle/init.gradle" <<'GRADLE'
-          def mirrors = [
-            'https://maven.aliyun.com/repository/public',
-            'https://maven.aliyun.com/repository/google',
-            'https://maven.aliyun.com/repository/gradle-plugin',
-          ]
-          settingsEvaluated { settings ->
-            settings.pluginManagement {
-              repositories {
-                mirrors.each { u -> maven { url u } }
-                gradlePluginPortal()
-                google()
-                mavenCentral()
-              }
-            }
-          }
-          allprojects { p ->
-            p.buildscript.repositories { mirrors.each { u -> maven { url u } } }
-            p.repositories { mirrors.each { u -> maven { url u } } }
-          }
-          GRADLE
-          echo 'init.gradle 写入完成'
-
       - name: 放宽 Gradle/Kotlin 内存
         working-directory: dsh-go
         run: |
@@ -161,13 +136,13 @@ jobs:
           export ANDROID_NDK_HOME="$DEV_ROOT/android-sdk/ndk/$TAWC_NDK"
           echo "sdk.dir=$DEV_ROOT/android-sdk" > app/android/local.properties
           ok=0
-          for i in 1 2 3; do
-            echo "---- 第 $i 次尝试 ----"
+          for i in 1 2 3 4; do
+            echo "---- 第 $i 次尝试 ----" >> /tmp/log-apk.txt
             if bash tooling/build-apk.sh --release --side --no-companion -f arm64 >> /tmp/log-apk.txt 2>&1; then
               ok=1; break
             fi
-            if grep -qE '429|Too Many Requests|Could not GET' /tmp/log-apk.txt; then
-              echo "网络限流，等 60s 重试"; sleep 60
+            if grep -qE '429|Too Many Requests|Could not (GET|resolve)' /tmp/log-apk.txt; then
+              echo "网络限流，等 90s 重试" | tee -a /tmp/log-apk.txt; sleep 90
             else
               break
             fi
