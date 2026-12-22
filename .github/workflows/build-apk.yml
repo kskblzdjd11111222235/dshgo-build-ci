@@ -18,7 +18,6 @@ jobs:
       GRADLE_OPTS: -Xmx1024m -Dorg.gradle.vfs.watch=false
       FLUTTER_VERSION: 3.47.7
       ICON_URL: https://aka.doubaocdn.com/s/CBUp3ZiI8L
-      TAWC_NDK: 27.3.13750724
     steps:
       - uses: actions/checkout@v4
 
@@ -79,23 +78,27 @@ jobs:
           open(p, 'w').write(s)
           PY
           if bash tooling/setup-toolchain.sh > /tmp/log-setup.txt 2>&1; then
-            grep -E '^\[toolchain|Flutter defaults' /tmp/log-setup.txt | tail -20
+            grep -E '^\[toolchain|Flutter defaults|ndk' /tmp/log-setup.txt | tail -20
           else
             grep -vE '^ *%|^ *[0-9]+ +[0-9]' /tmp/log-setup.txt | tail -60; exit 1
           fi
           df -h /
 
-      - name: 装 tawcroot 用的 NDK
+      - name: 核对 tawcroot 要的 NDK
         working-directory: dsh-go
         run: |
           set -o pipefail
           {
+            TAWC_NDK=$(python3 -c "import json;print(json.load(open('runtime/tawcroot/source.json'))['ndkVersion'])")
+            echo "tawcroot pins NDK $TAWC_NDK"
             export ANDROID_HOME="$DEV_ROOT/android-sdk"
             export ANDROID_SDK_ROOT="$DEV_ROOT/android-sdk"
-            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" "ndk;$TAWC_NDK"
-            ls -d "$ANDROID_HOME/ndk/$TAWC_NDK"
+            if [ ! -f "$ANDROID_HOME/ndk/$TAWC_NDK/source.properties" ]; then
+              "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" "ndk;$TAWC_NDK"
+            fi
             grep -E 'Pkg.Revision' "$ANDROID_HOME/ndk/$TAWC_NDK/source.properties"
-          } 2>&1 | grep -vE '^ *\[=*|^ *[0-9]+%' | tee /tmp/log-ndk.txt
+            ls "$ANDROID_HOME/ndk"
+          } 2>&1 | grep -vE '^ *\[=*|^ *[0-9]+%|Downloading|Unzipping' | tee /tmp/log-ndk.txt
           echo "ANDROID_NDK_HOME=$DEV_ROOT/android-sdk/ndk/$TAWC_NDK" >> "$GITHUB_ENV"
 
       - name: 构建 arm64 运行时
@@ -129,9 +132,10 @@ jobs:
           source tooling/env.sh
           export ANDROID_HOME="$DEV_ROOT/android-sdk"
           export ANDROID_SDK_ROOT="$DEV_ROOT/android-sdk"
+          TAWC_NDK=$(python3 -c "import json;print(json.load(open('runtime/tawcroot/source.json'))['ndkVersion'])")
           export ANDROID_NDK_HOME="$DEV_ROOT/android-sdk/ndk/$TAWC_NDK"
+          echo "ndk=$ANDROID_NDK_HOME"
           echo "sdk.dir=$DEV_ROOT/android-sdk" > app/android/local.properties
-          echo "ndk.dir=$DEV_ROOT/android-sdk/ndk/$TAWC_NDK" >> app/android/local.properties
           if bash tooling/build-apk.sh --release --side --no-companion -f arm64 > /tmp/log-apk.txt 2>&1; then
             tail -40 /tmp/log-apk.txt
           else
