@@ -10,6 +10,7 @@ import sys
 from PIL import Image, ImageDraw
 
 APP_NAME = '插件测试'
+CONSOLE_DIR = '/opt/dsh-go/plugin-test/tool-console'
 
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else 'dsh-go').resolve()
 gradle = root / 'app/android/app/build.gradle.kts'
@@ -99,18 +100,18 @@ if custom_acp.exists():
         print('builtin-agent -> 已经打过补丁，跳过')
     elif anchor in js:
         head = (
-            "// 插件测试版内置代理：脚本随运行时下发在 /opt/dsh-go/plugin-test/。\n"
+            f"// 插件测试版内置代理：脚本随运行时下发在 {CONSOLE_DIR}/。\n"
             "const BUILTIN_CONSOLES = [{\n"
             "  key: 'custom-console',\n"
             "  label: '工具台',\n"
             "  command: '/opt/node/bin/node',\n"
-            "  args: ['/opt/dsh-go/plugin-test/agent.mjs'],\n"
+            f"  args: ['{CONSOLE_DIR}/agent.mjs'],\n"
             "}];\n"
         )
         marker = "export const customAgentRow"
         js = js.replace(marker, head + marker, 1)
         js = js.replace(anchor, builtin, 1)
         custom_acp.write_text(js, encoding='utf-8')
-        print('builtin-agent -> 已内置「工具台」')
+        print('builtin-agent -> 已内置「工具台」 ->', CONSOLE_DIR)
     else:
         raise SystemExit('builtin-agent: custom-acp.js 结构和预期不符，拒绝继续打包')
