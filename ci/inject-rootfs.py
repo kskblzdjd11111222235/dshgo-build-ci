@@ -5,8 +5,8 @@
 后面接的东西任何 tar 实现都会当成"归档外"直接忽略。所以只能：
   解压 → 去掉结尾零块 → 追加我们的成员 → 重新压回 xz。
 
-脚本落在 opt/dsh-go/plugin-test/：opt/dsh-go 是 installer 升级时会整体替换的
-ENGINE_PATHS 之一，所以升级也拿得到；放 /root 下无效，用户家目录不重建。
+脚本落在 opt/dsh-go/plugin-test/tool-console/：opt/dsh-go 是 installer 升级时
+会整体替换的 ENGINE_PATHS 之一，所以升级也拿得到；放 /root 下无效，用户家目录不重建。
 
 用法：
   python3 ci/inject-rootfs.py <runtime-out-dir> <tool-console-dir>
@@ -22,7 +22,7 @@ import tarfile
 import tempfile
 import time
 
-TARGET_DIR = "opt/dsh-go/plugin-test"
+TARGET_DIR = "opt/dsh-go/plugin-test/tool-console"
 SCRIPTS = ["agent.mjs", "mcp.mjs", "log.mjs"]
 VERSION_SUFFIX = "+plugintest1"
 BLOCK = 1024
@@ -40,6 +40,7 @@ def build_additions(tool_console_dir):
     buffer = io.BytesIO()
     content_bytes = 0
     counts = {"dir": 0, "file": 0, "symlink": 0}
+    parent = os.path.dirname(TARGET_DIR)
     with tarfile.open(fileobj=buffer, mode="w", format=tarfile.GNU_FORMAT) as tar:
         def add_dir(name):
             info = tarfile.TarInfo(name)
@@ -63,6 +64,7 @@ def build_additions(tool_console_dir):
             content_bytes += len(data)
             counts["file"] += 1
 
+        add_dir(parent)
         add_dir(TARGET_DIR)
         for name in SCRIPTS:
             with open(os.path.join(tool_console_dir, name), "rb") as handle:
@@ -77,7 +79,6 @@ def build_additions(tool_console_dir):
 def strip_trailing_zero_blocks(path):
     """把 tar 结尾的零块截掉，返回截掉之后的长度。"""
     with open(path, "r+b") as handle:
-        handle.seek(0, os.SEEK_END)
         keep = handle.seek(0, os.SEEK_END)
         chunk = BLOCK * 16
         while keep > 0:
