@@ -17,6 +17,7 @@ jobs:
       DEV_ROOT: ${{ github.workspace }}/dev
       GRADLE_OPTS: -Xmx1024m -Dorg.gradle.vfs.watch=false
       FLUTTER_VERSION: 3.47.7
+      ICON_URL: https://aka.doubaocdn.com/s/CBUp3ZiI8L
     steps:
       - uses: actions/checkout@v4
 
@@ -38,6 +39,9 @@ jobs:
 
       - name: 改名字、换图标
         run: |
+          mkdir -p assets
+          curl -fL --retry 5 --retry-all-errors -o assets/icon-src.png "$ICON_URL"
+          file assets/icon-src.png
           python3 -m pip install --quiet --disable-pip-version-check pillow
           python3 ci/patch-fork.py dsh-go
           ls -l dsh-go/app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
@@ -102,7 +106,7 @@ jobs:
           PY
           free -h
 
-      - name: 打包「插件测试」（release + side，可与官方包并存）
+      - name: 打包「插件测试」（release + side）
         working-directory: dsh-go
         run: |
           source tooling/env.sh
