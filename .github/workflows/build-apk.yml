@@ -36,6 +36,12 @@ jobs:
             tail -50 /tmp/log-clone.txt; exit 1
           fi
 
+      - name: 改名字、换图标
+        run: |
+          python3 -m pip install --quiet --disable-pip-version-check pillow
+          python3 ci/patch-fork.py dsh-go
+          ls -l dsh-go/app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+
       - name: 预装 JDK 17（apt 源）
         run: |
           sudo apt-get update -qq
@@ -52,7 +58,6 @@ jobs:
             "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz"
           tar -xJf /tmp/flutter.tar.xz -C "$DEV_ROOT"
           "$DEV_ROOT/flutter/bin/flutter" --version || true
-          df -h /
 
       - name: 准备工具链
         working-directory: dsh-go
@@ -82,7 +87,7 @@ jobs:
           fi
           df -h /
 
-      - name: 放宽 Gradle/Kotlin 内存上限
+      - name: 放宽 Gradle/Kotlin 内存
         working-directory: dsh-go
         run: |
           python3 - <<'PY'
@@ -95,14 +100,13 @@ jobs:
                      'kotlin.daemon.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=768m', s, flags=re.M)
           open(p, 'w').write(s)
           PY
-          cat app/android/gradle.properties | head -8
           free -h
 
-      - name: 打包 APK（debug arm64）
+      - name: 打包「插件测试」（release + side，可与官方包并存）
         working-directory: dsh-go
         run: |
           source tooling/env.sh
-          if bash tooling/build-apk.sh --debug --no-star --no-companion -f arm64 > /tmp/log-apk.txt 2>&1; then
+          if bash tooling/build-apk.sh --release --side --no-companion -f arm64 > /tmp/log-apk.txt 2>&1; then
             tail -40 /tmp/log-apk.txt
           else
             tail -200 /tmp/log-apk.txt; exit 1
@@ -131,8 +135,8 @@ jobs:
         run: |
           gh release create "build-${{ github.run_number }}" out/*.apk \
             --repo "${{ github.repository }}" \
-            --title "build ${{ github.run_number }}" \
-            --notes "upstream ccch1mneyyy/dsh-go source, AGPL-3.0" || true
+            --title "插件测试 build ${{ github.run_number }}" \
+            --notes "fork of ccch1mneyyy/dsh-go, AGPL-3.0, modified name/icon" || true
 
       - name: 始终把日志提交回仓库
         if: always()
