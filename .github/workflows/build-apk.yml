@@ -1,0 +1,109 @@
+name: build-apk
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      TZ: Asia/Shanghai
+      GRADLE_OPTS: -Xmx3072m -XX:MaxMetaspaceSize=768m -Dorg.gradle.daemon=false -Dorg.gradle.vfs.watch=false
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 环境与磁盘
+        run: |
+          free -h || true
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+          sudo apt-get clean || true
+          df -h /
+
+      - name: 拉取上游源码
+        run: |
+          git clone --depth 1 --branch main https://github.com/ccch1mneyyy/dsh-go.git dsh-go
+          du -sh dsh-go
+
+      - name: 准备工具链（跳过模拟器镜像）
+        working-directory: dsh-go
+        run: |
+          python3 - <<'PY'
+          p = 'tooling/setup-toolchain.sh'
+          s = open(p).read()
+          s = s.replace('"emulator" "$SYSTEM_IMAGE"', '').replace('"emulator"', '')
+          open(p, 'w').write(s)
+          PY
+          if bash tooling/setup-toolchain.sh > /tmp/log-setup.txt 2>&1; then
+            tail -30 /tmp/log-setup.txt
+          else
+            tail -120 /tmp/log-setup.txt; exit 1
+          fi
+          df -h /
+
+      - name: 构建 arm64 运行时
+        working-directory: dsh-go
+        run: |
+          if bash runtime/build-runtime.sh arm64-v8a > /tmp/log-runtime.txt 2>&1; then
+            tail -30 /tmp/log-runtime.txt
+          else
+            tail -150 /tmp/log-runtime.txt; exit 1
+          fi
+          df -h /
+
+      - name: 打包 APK（debug arm64）
+        working-directory: dsh-go
+        run: |
+          set -o pipefail
+          source tooling/env.sh
+          if bash tooling/build-apk.sh --debug --no-star --no-companion -f arm64 > /tmp/log-apk.txt 2>&1; then
+            tail -40 /tmp/log-apk.txt
+          else
+            tail -200 /tmp/log-apk.txt; exit 1
+          fi
+
+      - name: 收集产物
+        if: always()
+        run: |
+          mkdir -p out
+          find dsh-go -name '*.apk' -size +1M -print -exec cp {} out/ \; || true
+          ls -lh out || true
+
+      - name: 上传 artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: out/*.apk
+          if-no-files-found: warn
+          retention-days: 3
+
+      - name: 发布 Release 便于匿名下载
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "build-${{ github.run_number }}" out/*.apk \
+            --repo "${{ github.repository }}" \
+            --title "build ${{ github.run_number }}" \
+            --notes "upstream ccch1mneyyy/dsh-go @ ${{ github.sha }} (unmodified source, AGPL-3.0)" || true
+
+      - name: 失败时把日志贴成 issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo '构建失败，下面是各阶段日志尾部。'
+            echo ''
+            echo '```'
+            for f in /tmp/log-setup.txt /tmp/log-runtime.txt /tmp/log-apk.txt; do
+              echo "===== $f ====="
+              tail -c 3000 "$f" 2>/dev/null || echo '(missing)'
+            done
+            echo '```'
+          } > /tmp/body.md
+          gh issue create --repo "${{ github.repository }}" --title "build failed #${{ github.run_number }}" --body-file /tmp/body.md || true
