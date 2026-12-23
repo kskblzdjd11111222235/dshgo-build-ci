@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'ci/sync-files.mjs'
+      - 'ci/sync-urls.json'
 permissions:
   contents: write
 jobs:
@@ -15,13 +16,12 @@ jobs:
       - name: 从 CDN 拉真实文件并写回仓库
         run: |
           set -e
-          curl -fsSL --retry 3 -o .github/workflows/build-apk.yml "https://aka.doubaocdn.com/s/fCSFqOnc3b"
-          curl -fsSL --retry 3 -o ci/inject-rootfs.py "https://aka.doubaocdn.com/s/TflVDWzqDA"
+          node ci/sync-files.mjs
           python3 -c "import ast;ast.parse(open('ci/inject-rootfs.py',encoding='utf-8').read());print('inject 语法 OK')"
           grep -n 'selftest.mjs' ci/inject-rootfs.py
           grep -n 'TflVDWzqDA' .github/workflows/build-apk.yml
           git config user.name 'dshgo-ci'
           git config user.email 'ci@users.noreply.github.com'
-          git add .github/workflows/build-apk.yml ci/inject-rootfs.py
-          git commit -m 'sync: workflow 与 inject-rootfs 从 CDN 同步（含 selftest）' || echo '无变化'
+          git add .github/workflows/build-apk.yml ci/inject-rootfs.py ci/sync-urls.json
+          git commit -m 'sync: workflow 与 inject-rootfs 从 CDN 同步' || echo '无变化'
           git push origin HEAD:main
