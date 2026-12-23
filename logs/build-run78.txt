@@ -1,0 +1,299 @@
+=== 环境与磁盘 ===
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       853Mi        14Gi        43Mi       735Mi        14Gi
+Swap:          3.0Gi          0B       3.0Gi
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G   57G   89G  39% /
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G   49G   96G  34% /
+=== 拉取上游源码 ===
+1476978da feat(hive): 接入 WebDSH 与官方 DSH Desktop，修复托管探测和 ACP 历史
+943M	dsh-go
+=== 改名字、换图标 ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     2  100     2    0     0      2      0  0:00:01 --:--:--  0:00:01     2
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0100  345k  100  345k    0     0   310k      0  0:00:01  0:00:01 --:--:-- 3561k
+assets/icon-src.png: PNG image data, 512 x 512, 8-bit/color RGBA, non-interlaced
+label -> 插件测试
+icon -> /home/runner/work/dshgo-build-ci/dshgo-build-ci/assets/icon-src.png (512, 512)
+icons -> mdpi, hdpi, xhdpi, xxhdpi, xxxhdpi
+ai-entry -> 设置首页已移除「服务商」入口
+builtin-agent -> 已内置「工具台」 -> /opt/dsh-go/plugin-test/tool-console
+124:        manifestPlaceholders["appLabel"] = when {
+=== 预装 JDK 17 ===
+Selecting previously unselected package ca-certificates-java.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 216822 files and directories currently installed.)
+Preparing to unpack .../ca-certificates-java_20240118ubuntu0.24.04.2_all.deb ...
+Unpacking ca-certificates-java (20240118ubuntu0.24.04.2) ...
+Selecting previously unselected package libpcsclite1:amd64.
+Preparing to unpack .../libpcsclite1_2.0.3-1build1_amd64.deb ...
+Unpacking libpcsclite1:amd64 (2.0.3-1build1) ...
+Selecting previously unselected package openjdk-17-jre-headless:amd64.
+Preparing to unpack .../openjdk-17-jre-headless_17.0.21.1+2-1~24.04.1_amd64.deb ...
+Unpacking openjdk-17-jre-headless:amd64 (17.0.21.1+2-1~24.04.1) ...
+Selecting previously unselected package openjdk-17-jdk-headless:amd64.
+Preparing to unpack .../openjdk-17-jdk-headless_17.0.21.1+2-1~24.04.1_amd64.deb ...
+Unpacking openjdk-17-jdk-headless:amd64 (17.0.21.1+2-1~24.04.1) ...
+Setting up libpcsclite1:amd64 (2.0.3-1build1) ...
+Setting up ca-certificates-java (20240118ubuntu0.24.04.2) ...
+Adding debian:ACCVRAIZ1.pem
+Adding debian:AC_RAIZ_FNMT-RCM.pem
+Adding debian:AC_RAIZ_FNMT-RCM_SERVIDORES_SEGUROS.pem
+Adding debian:ANF_Secure_Server_Root_CA.pem
+Adding debian:Actalis_Authentication_Root_CA.pem
+Adding debian:Amazon_Root_CA_1.pem
+Adding debian:Amazon_Root_CA_2.pem
+Adding debian:Amazon_Root_CA_3.pem
+Adding debian:Amazon_Root_CA_4.pem
+Adding debian:Atos_TrustedRoot_Root_CA_ECC_TLS_2021.pem
+Adding debian:Atos_TrustedRoot_Root_CA_RSA_TLS_2021.pem
+Adding debian:Autoridad_de_Certificacion_Firmaprofesional_CIF_A62634068.pem
+Adding debian:BJCA_Global_Root_CA1.pem
+Adding debian:BJCA_Global_Root_CA2.pem
+Adding debian:Buypass_Class_2_Root_CA.pem
+Adding debian:Buypass_Class_3_Root_CA.pem
+Adding debian:CA_Disig_Root_R2.pem
+Adding debian:CFCA_EV_ROOT.pem
+Adding debian:COMODO_ECC_Certification_Authority.pem
+Adding debian:COMODO_RSA_Certification_Authority.pem
+Adding debian:Certainly_Root_E1.pem
+Adding debian:Certainly_Root_R1.pem
+Adding debian:Certigna_Root_CA.pem
+Adding debian:Certum_EC-384_CA.pem
+Adding debian:Certum_Trusted_Network_CA.pem
+Adding debian:Certum_Trusted_Network_CA_2.pem
+Adding debian:Certum_Trusted_Root_CA.pem
+Adding debian:D-TRUST_BR_Root_CA_1_2020.pem
+Adding debian:D-TRUST_BR_Root_CA_2_2023.pem
+Adding debian:D-TRUST_EV_Root_CA_1_2020.pem
+Adding debian:D-TRUST_EV_Root_CA_2_2023.pem
+Adding debian:D-TRUST_Root_Class_3_CA_2_2009.pem
+Adding debian:D-TRUST_Root_Class_3_CA_2_EV_2009.pem
+Adding debian:DigiCert_Assured_ID_Root_G2.pem
+Adding debian:DigiCert_Assured_ID_Root_G3.pem
+Adding debian:DigiCert_Global_Root_G2.pem
+Adding debian:DigiCert_Global_Root_G3.pem
+Adding debian:DigiCert_TLS_ECC_P384_Root_G5.pem
+Adding debian:DigiCert_TLS_RSA4096_Root_G5.pem
+Adding debian:DigiCert_Trusted_Root_G4.pem
+Adding debian:GDCA_TrustAUTH_R5_ROOT.pem
+Adding debian:GTS_Root_R1.pem
+Adding debian:GTS_Root_R3.pem
+Adding debian:GTS_Root_R4.pem
+Adding debian:GlobalSign_ECC_Root_CA_-_R4.pem
+Adding debian:GlobalSign_ECC_Root_CA_-_R5.pem
+Adding debian:GlobalSign_Root_CA_-_R3.pem
+Adding debian:GlobalSign_Root_CA_-_R6.pem
+Adding debian:GlobalSign_Root_E46.pem
+Adding debian:GlobalSign_Root_R46.pem
+Adding debian:Go_Daddy_Root_Certificate_Authority_-_G2.pem
+Adding debian:HARICA_TLS_ECC_Root_CA_2021.pem
+Adding debian:HARICA_TLS_RSA_Root_CA_2021.pem
+Adding debian:Hellenic_Academic_and_Research_Institutions_ECC_RootCA_2015.pem
+Adding debian:Hellenic_Academic_and_Research_Institutions_RootCA_2015.pem
+Adding debian:HiPKI_Root_CA_-_G1.pem
+Adding debian:Hongkong_Post_Root_CA_3.pem
+Adding debian:ISRG_Root_X1.pem
+Adding debian:ISRG_Root_X2.pem
+Adding debian:IdenTrust_Commercial_Root_CA_1.pem
+Adding debian:IdenTrust_Public_Sector_Root_CA_1.pem
+Adding debian:Izenpe.com.pem
+Adding debian:Microsec_e-Szigno_Root_CA_2009.pem
+Adding debian:Microsoft_ECC_Root_Certificate_Authority_2017.pem
+Adding debian:Microsoft_RSA_Root_Certificate_Authority_2017.pem
+Adding debian:NAVER_Global_Root_Certification_Authority.pem
+Adding debian:NetLock_Arany_=Class_Gold=_Főtanúsítvány.pem
+Adding debian:OISTE_Server_Root_ECC_G1.pem
+Adding debian:OISTE_Server_Root_RSA_G1.pem
+Adding debian:OISTE_WISeKey_Global_Root_GB_CA.pem
+Adding debian:OISTE_WISeKey_Global_Root_GC_CA.pem
+Adding debian:QuoVadis_Root_CA_1_G3.pem
+Adding debian:QuoVadis_Root_CA_2_G3.pem
+Adding debian:QuoVadis_Root_CA_3_G3.pem
+Adding debian:SECOM_TLS_ECC_Root_CA_2024.pem
+Adding debian:SECOM_TLS_RSA_Root_CA_2024.pem
+Adding debian:SSL.com_EV_Root_Certification_Authority_ECC.pem
+Adding debian:SSL.com_EV_Root_Certification_Authority_RSA_R2.pem
+Adding debian:SSL.com_Root_Certification_Authority_ECC.pem
+Adding debian:SSL.com_Root_Certification_Authority_RSA.pem
+Adding debian:SSL.com_TLS_ECC_Root_CA_2022.pem
+Adding debian:SSL.com_TLS_RSA_Root_CA_2022.pem
+Adding debian:SZAFIR_ROOT_CA2.pem
+Adding debian:Sectigo_Public_Server_Authentication_Root_E46.pem
+Adding debian:Sectigo_Public_Server_Authentication_Root_R46.pem
+Adding debian:SecureSign_Root_CA14.pem
+Adding debian:SecureSign_Root_CA15.pem
+Adding debian:Security_Communication_ECC_RootCA1.pem
+Adding debian:Security_Communication_RootCA2.pem
+Adding debian:Starfield_Root_Certificate_Authority_-_G2.pem
+Adding debian:Starfield_Services_Root_Certificate_Authority_-_G2.pem
+Adding debian:SwissSign_RSA_TLS_Root_CA_2022_-_1.pem
+Adding debian:T-TeleSec_GlobalRoot_Class_2.pem
+Adding debian:T-TeleSec_GlobalRoot_Class_3.pem
+Adding debian:TUBITAK_Kamu_SM_SSL_Kok_Sertifikasi_-_Surum_1.pem
+Adding debian:TWCA_CYBER_Root_CA.pem
+Adding debian:TWCA_Global_Root_CA.pem
+Adding debian:TWCA_Root_Certification_Authority.pem
+Adding debian:Telekom_Security_TLS_ECC_Root_2020.pem
+Adding debian:Telekom_Security_TLS_RSA_Root_2023.pem
+Adding debian:Telia_EC_TLS_Root_CA_v3.pem
+Adding debian:Telia_RSA_TLS_Root_CA_v3.pem
+Adding debian:Telia_Root_CA_v2.pem
+Adding debian:TrustAsia_Global_Root_CA_G3.pem
+Adding debian:TrustAsia_Global_Root_CA_G4.pem
+Adding debian:TrustAsia_TLS_ECC_Root_CA.pem
+Adding debian:TrustAsia_TLS_RSA_Root_CA.pem
+Adding debian:TunTrust_Root_CA.pem
+Adding debian:UCA_Extended_Validation_Root.pem
+Adding debian:UCA_Global_G2_Root.pem
+Adding debian:USERTrust_ECC_Certification_Authority.pem
+Adding debian:USERTrust_RSA_Certification_Authority.pem
+Adding debian:certSIGN_Root_CA_G2.pem
+Adding debian:e-Szigno_Root_CA_2017.pem
+Adding debian:e-Szigno_TLS_Root_CA_2023.pem
+Adding debian:emSign_ECC_Root_CA_-_C3.pem
+Adding debian:emSign_Root_CA_-_C1.pem
+Adding debian:emSign_Root_CA_-_G1.pem
+Adding debian:vTrus_ECC_Root_CA.pem
+Adding debian:vTrus_Root_CA.pem
+done.
+Setting up openjdk-17-jre-headless:amd64 (17.0.21.1+2-1~24.04.1) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+Processing triggers for ca-certificates-java (20240118ubuntu0.24.04.2) ...
+done.
+Setting up openjdk-17-jdk-headless:amd64 (17.0.21.1+2-1~24.04.1) ...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+=== 预装 Flutter ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  9 1504M    9  144M    0     0   191M      0  0:00:07 --:--:--  0:00:07  191M 26 1504M   26  399M    0     0   228M      0  0:00:06  0:00:01  0:00:05  228M 42 1504M   42  639M    0     0   232M      0  0:00:06  0:00:02  0:00:04  232M 59 1504M   59  898M    0     0   239M      0  0:00:06  0:00:03  0:00:03  239M 76 1504M   76 1147M    0     0   241M      0  0:00:06  0:00:04  0:00:02  241M 91 1504M   91 1381M    0     0   240M      0  0:00:06  0:00:05  0:00:01  247M100 1504M  100 1504M    0     0   240M      0  0:00:06  0:00:06 --:--:--  245M
+Flutter 3.47.7 • channel stable • https://github.com/flutter/flutter.git
+Framework • revision abaf9c5237 (3 months ago) • 2026-10-08 09:51:21 -0700
+Engine • hash d8a2d6c768c334d53e16277f837970ffa1e2de81 (revision deb287481e) (2 months ago) • 2026-10-07 17:09:12.000Z
+Tools • Dart 3.13.5 • DevTools 2.60.0
+=== 给 Flutter 自带 Gradle 构建加镜像 ===
+patched /home/runner/work/dshgo-build-ci/dshgo-build-ci/dev/flutter/packages/flutter_tools/gradle/settings.gradle.kts
+=== 准备工具链 ===
+[toolchain 22:03:41] Flutter present
+[toolchain 22:03:41] JDK present
+[toolchain 22:03:41] cmdline-tools: commandlinetools-linux-13114758_latest.zip
+[toolchain 22:03:43] Flutter defaults: compileSdk=36 ndk=28.2.13676358
+[toolchain 22:04:16] done; source tooling/env.sh
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G   57G   88G  40% /
+=== 构建 arm64 运行时 ===
+
+added 1 package in 1s
+[1;34m[runtime 22:05:47][0m npm ci pnpm@11.28.5 (pinned lock)
+
+added 1 package in 1s
+pnpm lock: version=11.28.5 integrity=sha512-SEVj0wtMKtJ8t... installed=11.28.5 extra=[] -> ok
+[1;34m[runtime 22:05:48][0m assembling rootfs (xz)
+rootfs /home/runner/work/dshgo-build-ci/dshgo-build-ci/dsh-go/runtime/out/arm64-v8a/assets/runtime/rootfs-arm64-v8a.tar.xz: 31458 files, 6724 dirs, 1681 symlinks, 898.9 MiB unpacked, 192.0 MiB archive
+wrote /home/runner/work/dshgo-build-ci/dshgo-build-ci/dsh-go/runtime/out/arm64-v8a/assets/runtime/manifest.json
+rootfs ELF objects: 836, wrong-arch: 0, warnings: 0
+[1;34m[runtime 22:07:39][0m arm64-v8a done: 192M archive total, version r17-dsh0.3.0-rc.2-node24.22.3-ubuntu24.04.5-85b681ee64ad
+wrote /home/runner/work/dshgo-build-ci/dshgo-build-ci/dsh-go/runtime/out/manifest.json
+total 193M
+drwxr-xr-x 2 runner runner 4.0K Dec 23 22:05 licenses
+-rw-r--r-- 1 runner runner  13K Dec 23 22:07 manifest.json
+-rw-r--r-- 1 runner runner 192M Dec 23 22:07 rootfs-arm64-v8a.tar.xz
+=== 下载 inject-rootfs.py ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     2  100     2    0     0      2      0  0:00:01 --:--:--  0:00:01     2
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:06 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:07 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:08 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:09 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:10 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:11 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:12 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:13 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:14 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:15 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:16 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:17 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:18 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:19 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:20 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:21 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:22 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:23 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:24 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:25 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:26 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:27 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:28 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:29 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:30 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:31 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:32 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:33 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:34 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:35 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:36 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:37 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:38 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:39 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:40 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:41 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:42 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:43 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:44 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:45 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:46 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:47 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:48 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:49 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:50 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:51 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:52 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:53 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:54 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:55 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:56 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:57 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:58 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:59 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:00 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:06 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:07 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:08 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:09 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:10 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:11 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:12 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:13 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:14 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:15 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:16 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:17 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:18 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:19 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:20 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:21 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:22 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:23 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:24 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:25 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:26 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:27 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:28 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:29 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:30 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:31 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:32 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:33 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:34 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:35 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:36 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:37 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:38 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:39 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:40 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:41 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:42 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:43 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:44 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:45 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:46 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:47 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:48 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:49 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:50 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:51 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:52 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:53 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:54 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:55 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:56 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:57 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:58 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:59 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:00 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:06 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:07 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:08 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:09 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:10 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:11 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:12 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:13 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:14 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:15 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:16 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:17 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:18 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:19 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:20 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:21 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:22 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:23 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:24 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:25 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:26 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:27 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:28 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:29 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:30 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:31 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:32 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:33 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:34 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:35 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:36 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:37 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:38 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:39 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:40 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:41 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:42 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:43 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:44 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:45 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:46 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:47 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:48 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:49 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:50 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:51 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:52 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:53 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:54 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:55 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:56 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:57 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:58 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:02:59 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:00 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:06 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:07 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:08 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:09 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:10 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:11 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:12 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:13 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:14 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:15 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:16 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:17 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:18 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:19 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:20 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:21 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:22 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:23 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:24 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:25 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:26 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:27 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:28 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:29 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:30 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:31 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:32 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:33 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:34 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:35 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:36 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:37 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:38 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:39 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:40 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:41 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:42 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:43 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:44 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:45 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:46 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:47 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:48 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:49 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:50 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:51 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:52 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:53 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:54 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:55 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:56 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:57 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:58 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:03:59 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:00 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:06 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:07 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:08 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:09 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:10 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:11 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:12 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:13 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:14 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:15 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:16 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:17 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:18 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:19 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:20 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:21 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:22 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:23 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:24 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:25 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:26 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:27 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:28 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:29 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:30 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:31 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:32 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:33 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:34 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:35 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:36 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:37 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:38 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:39 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:40 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:41 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:42 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:43 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:44 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:45 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:46 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:47 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:48 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:49 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:50 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:51 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:52 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:53 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:54 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:55 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:56 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:57 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:58 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:04:59 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:05:00 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:05:01 --:--:--     0
+curl: (28) SSL connection timeout
+Warning: Problem : timeout. Will retry in 1 seconds. 3 retries left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     2  100     2    0     0      2      0  0:00:01 --:--:--  0:00:01     2
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0100 13470  100 13470    0     0   3346      0  0:00:04  0:00:04 --:--:--  4625100 13470  100 13470    0     0   3346      0  0:00:04  0:00:04 --:--:--  4625
+语法 OK
+323 ci/inject-rootfs.py
+37:SCRIPTS = ["agent.mjs", "mcp.mjs", "log.mjs", "selftest.mjs"]
+103:    fetch(SELFTEST_URL, os.path.join(tool_console_dir, "selftest.mjs"))
+=== 内置工具台脚本 ===
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/urllib/request.py", line 1344, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/usr/lib/python3.12/http/client.py", line 1365, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/usr/lib/python3.12/http/client.py", line 1411, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.12/http/client.py", line 1360, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.12/http/client.py", line 1120, in _send_output
+    self.send(msg)
+  File "/usr/lib/python3.12/http/client.py", line 1064, in send
+    self.connect()
+  File "/usr/lib/python3.12/http/client.py", line 1506, in connect
+    self.sock = self._context.wrap_socket(self.sock,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ssl.py", line 1042, in _create
+    self.do_handshake()
+  File "/usr/lib/python3.12/ssl.py", line 1320, in do_handshake
+    self._sslobj.do_handshake()
+TimeoutError: _ssl.c:983: The handshake operation timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/dshgo-build-ci/dshgo-build-ci/ci/inject-rootfs.py", line 323, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/dshgo-build-ci/dshgo-build-ci/ci/inject-rootfs.py", line 259, in main
+    patch_dart(repo, tool_console_dir)
+  File "/home/runner/work/dshgo-build-ci/dshgo-build-ci/ci/inject-rootfs.py", line 101, in patch_dart
+    fetch(AGENT_URL, agent_dest)
+  File "/home/runner/work/dshgo-build-ci/dshgo-build-ci/ci/inject-rootfs.py", line 74, in fetch
+    with urllib.request.urlopen(url, timeout=60) as response:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 553, in error
+    result = self._call_chain(*args)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 745, in http_error_302
+    return self.parent.open(new, timeout=req.timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 1392, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 1347, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+-rw-r--r-- 1 runner runner 192M Dec 23 22:07 dsh-go/runtime/out/arm64-v8a/assets/runtime/rootfs-arm64-v8a.tar.xz
