@@ -1,0 +1,7 @@
+      - name: 拼装 inject-rootfs.py
+        run: |
+          set -e
+          cat ci/inject-part1.py ci/inject-part2.py ci/inject-part3.py ci/inject-part4.py ci/inject-part5.py ci/inject-part6.py > ci/inject-rootfs.py
+          python3 -c "import ast;ast.parse(open('ci/inject-rootfs.py',encoding='utf-8').read());print('语法 OK')"
+          wc -l ci/inject-rootfs.py
+          grep -n 'selftest.mjs' ci/inject-rootfs.py
