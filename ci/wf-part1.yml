@@ -47,3 +47,15 @@ jobs:
           else
             tail -50 /tmp/log-clone.txt; exit 1
           fi
+
+      - name: 改名字、换图标
+        run: |
+          set -o pipefail
+          {
+            mkdir -p assets
+            curl -fL --retry 5 --retry-all-errors -o assets/icon-src.png "$ICON_URL"
+            file assets/icon-src.png
+            python3 -m pip install --break-system-packages --quiet --disable-pip-version-check pillow
+            python3 ci/patch-fork.py dsh-go
+            grep -n 'appLabel' dsh-go/app/android/app/build.gradle.kts | head -5
+          } 2>&1 | tee /tmp/log-brand.txt
