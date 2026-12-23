@@ -34,7 +34,19 @@ jobs:
 
       - name: 拉取上游源码
         run: |
-          if git clone --depth 1 --branch main https://github.com/ccch1mneyyy/dsh-go.git dsh-go > /tmp/log-clone.txt 2>&1; then
+          # 上游 ccch1mneyyy/dsh-go 的账号已经整体 404（仓库、主页都没了），原地址克隆不到。
+          # 改从仍带着我们那个提交的分叉取，并明确 checkout 到同一版，内容和之前几轮完全一致。
+          BASE=1476978dae1708bf97ce7c4e4b461b11deaa5e94
+          if git clone --filter=blob:none --no-checkout https://github.com/NandoS2/dsh-go-pt.git dsh-go > /tmp/log-clone.txt 2>&1; then
+            git -C dsh-go fetch --depth 1 origin "$BASE" >> /tmp/log-clone.txt 2>&1 || true
+            if ! git -C dsh-go checkout "$BASE" >> /tmp/log-clone.txt 2>&1; then
+              echo 'NandoS2 分叉拿不到这一版，换 nudtpc632 分叉' >> /tmp/log-clone.txt
+              rm -rf dsh-go
+              git clone --filter=blob:none --no-checkout https://github.com/nudtpc632/DshGo-avf.git dsh-go >> /tmp/log-clone.txt 2>&1
+              git -C dsh-go fetch --depth 1 origin "$BASE" >> /tmp/log-clone.txt 2>&1 || true
+              git -C dsh-go checkout "$BASE" >> /tmp/log-clone.txt 2>&1
+            fi
+            git -C dsh-go log --oneline -1
             du -sh dsh-go
           else
             tail -50 /tmp/log-clone.txt; exit 1
