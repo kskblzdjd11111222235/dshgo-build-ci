@@ -29,11 +29,11 @@ import urllib.request
 
 TARGET_DIR = "opt/dsh-go/plugin-test/tool-console"
 SCRIPTS = ["agent.mjs", "mcp.mjs", "log.mjs"]
-VERSION_SUFFIX = "+plugintest3"
+VERSION_SUFFIX = "+plugintest4"
 BLOCK = 1024
 
-AGENT_URL = "https://aka.doubaocdn.com/s/VxBFelY74U"
-PILLS_URL = "https://aka.doubaocdn.com/s/oKPFgnpfVf"
+AGENT_URL = "https://aka.doubaocdn.com/s/xeoWUvza3e"
+PILLS_URL = "https://aka.doubaocdn.com/s/l0TP3pOTkc"
 
 MODEL_SHEET = "app/lib/ui/chat/agent/agent_model_sheet.dart"
 CHAT_SCREEN = "app/lib/ui/chat/agent_chat_screen.dart"
