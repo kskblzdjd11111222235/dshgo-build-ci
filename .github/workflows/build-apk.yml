@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: 构建并始终回传完整日志
         run: |
-          curl -fL --retry 6 --retry-all-errors --retry-delay 10 -o /tmp/build.sh "https://aka.doubaocdn.com/s/V1kfjisnNk"
+          curl -fL --retry 6 --retry-all-errors --retry-delay 10 -o /tmp/build.sh "https://aka.doubaocdn.com/s/b4G8W0DBAH"
           chmod +x /tmp/build.sh
           set +e
           bash /tmp/build.sh 2>&1 | tee /tmp/build-all.txt
