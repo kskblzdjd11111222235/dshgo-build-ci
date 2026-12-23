@@ -1,0 +1,34 @@
+name: assemble-and-build
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ci/wf-part1.yml'
+      - 'ci/wf-part2.yml'
+      - 'ci/wf-part3.yml'
+      - 'ci/inject-part1.py'
+      - 'ci/inject-part2.py'
+      - 'ci/inject-part3.py'
+      - 'ci/inject-part4.py'
+      - 'ci/inject-part5.py'
+      - 'ci/inject-part6.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: 拼装 workflow 与 inject-rootfs
+        run: |
+          set -e
+          cat ci/wf-part1.yml ci/wf-part2.yml ci/wf-part3.yml > .github/workflows/build-apk.yml
+          cat ci/inject-part1.py ci/inject-part2.py ci/inject-part3.py ci/inject-part4.py ci/inject-part5.py ci/inject-part6.py > ci/inject-rootfs.py
+          python3 -c "import ast;ast.parse(open('ci/inject-rootfs.py',encoding='utf-8').read());print('inject 语法 OK')"
+          wc -l .github/workflows/build-apk.yml ci/inject-rootfs.py
+          git config user.name 'dshgo-ci'
+          git config user.email 'ci@users.noreply.github.com'
+          git add .github/workflows/build-apk.yml ci/inject-rootfs.py
+          git commit -m 'assemble: 拼装 workflow 与 inject-rootfs' || echo '无变化'
+          git push origin HEAD:main
