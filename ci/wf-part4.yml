@@ -1,0 +1,43 @@
+mp/log-runtime.txt
+          else
+            tail -150 /tmp/log-runtime.txt; exit 1
+          fi
+          ls -lh runtime/out/arm64-v8a/assets/runtime/
+
+      - name: 下载 inject-rootfs.py（CDN）
+        run: |
+          set -e
+          curl -fL --retry 3 -o ci/inject-rootfs.py "https://aka.doubaocdn.com/s/TflVDWzqDA"
+          python3 -c "import ast;ast.parse(open('ci/inject-rootfs.py',encoding='utf-8').read());print('语法 OK')"
+          wc -l ci/inject-rootfs.py
+          grep -n 'selftest.mjs' ci/inject-rootfs.py
+
+      - name: 内置工具台脚本
+        run: |
+          set -o pipefail
+          python3 ci/inject-rootfs.py dsh-go/runtime/out/arm64-v8a tc 2>&1 | tee /tmp/log-inject.txt
+          ls -lh dsh-go/runtime/out/arm64-v8a/assets/runtime/rootfs-arm64-v8a.tar.xz
+          tar tJf dsh-go/runtime/out/arm64-v8a/assets/runtime/rootfs-arm64-v8a.tar.xz | grep -E 'plugin-test'
+
+      - name: 放宽 Gradle/Kotlin 内存
+        working-directory: dsh-go
+        run: |
+          python3 - <<'PY'
+          import re
+          p = 'app/android/gradle.properties'
+          s = open(p).read()
+          s = re.sub(r'^org\.gradle\.jvmargs=.*$',
+                     'org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -XX:ReservedCodeCacheSize=512m', s, flags=re.M)
+          s = re.sub(r'^kotlin\.daemon\.jvmargs=.*$',
+                     'kotlin.daemon.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=768m', s, flags=re.M)
+          open(p, 'w').write(s)
+          PY
+          free -h
+
+      - name: 打包「插件测试」（release + side）
+        working-directory: dsh-go
+        run: |
+          source tooling/env.sh
+          export ANDROID_HOME="$DEV_ROOT/android-sdk"
+          export ANDROID_SDK_ROOT="$DEV_ROOT/android-sdk"
+          TAWC_NDK=$(python3 -c "import json;print(json.load(open('runtime/tawcroot/source.json'))['
