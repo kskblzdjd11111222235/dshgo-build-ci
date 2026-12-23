@@ -1,0 +1,10 @@
+[fetch] agent.mjs 33031 B（第 1 次）
+[fetch] selftest.mjs 11455 B（第 1 次）
+[fetch] mcp.mjs 4424 B（第 1 次）
+[fetch] console_pills.dart.txt 21805 B（第 1 次）
+[dart] 已挂上「对面」开关与工具弹窗，并对对面身份打隐形标记
+[gate] 引擎自动启动 + 就绪后重扫代理，已挂上
+[inject] rootfs 201321212 -> 201337292 字节，耗时 101s
+[inject] 新增：opt/dsh-go/plugin-test/tool-console 下 4 个脚本；entries dir+2 file+4
+[inject] runtimeVersion=r17-dsh0.3.0-rc.2-node24.22.3-ubuntu24.04.5-85b681ee64ad+plugintest10
+[inject] rootfsSha256=189669652077cfbd62c1e8d9e499e853f7d0a4c4ebe2910e4fb7a358220cd210
