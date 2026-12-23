@@ -1,0 +1,10 @@
+      - name: 内置工具台脚本
+        run: |
+          set -o pipefail
+          # 真实文件内容从 CDN 取，避免在推送参数里手抄长脚本（手抄丢内容已经害过三轮）。
+          curl -fsSL --retry 3 -o ci/inject-rootfs.py "https://aka.doubaocdn.com/s/TflVDWzqDA"
+          python3 -c "import ast;ast.parse(open('ci/inject-rootfs.py',encoding='utf-8').read());print('inject-rootfs.py 语法 OK')"
+          grep -n 'selftest.mjs' ci/inject-rootfs.py
+          python3 ci/inject-rootfs.py dsh-go/runtime/out/arm64-v8a tc 2>&1 | tee /tmp/log-inject.txt
+          ls -lh dsh-go/runtime/out/arm64-v8a/assets/runtime/rootfs-arm64-v8a.tar.xz
+          tar tJf dsh-go/runtime/out/arm64-v8a/assets/runtime/rootfs-arm64-v8a.tar.xz | grep -E 'plugin-test'
