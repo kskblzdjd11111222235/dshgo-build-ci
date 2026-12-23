@@ -1,0 +1,8 @@
+[fetch] agent.mjs 19886 B
+[fetch] console_pills.dart.txt 17552 B
+[dart] 已挂上「对面」开关与工具弹窗，并对对面身份打隐形标记
+[gate] 引擎自动启动 + 就绪后重扫代理，已挂上
+[inject] rootfs 201327880 -> 201336596 字节，耗时 104s
+[inject] 新增：opt/dsh-go/plugin-test/tool-console 下 3 个脚本；entries dir+2 file+3
+[inject] runtimeVersion=r17-dsh0.3.0-rc.2-node24.22.3-ubuntu24.04.5-567f12ce35ef+plugintest5
+[inject] rootfsSha256=6fa0a8c3309da4592e817dd69b65fe7974a3e72702e3d2e1acc9febecbd0a23a
