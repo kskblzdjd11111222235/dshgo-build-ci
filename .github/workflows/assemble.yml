@@ -1,29 +1,10 @@
 name: assemble
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'ci/wf-part1.yml'
-      - 'ci/wf-part2.yml'
-      - 'ci/wf-part3.yml'
-      - 'ci/wf-part4.yml'
-      - 'ci/wf-part5.yml'
-      - 'ci/wf-part6.yml'
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  assemble:
+  noop:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - name: 拼装 workflow
-        run: |
-          set -e
-          cat ci/wf-part1.yml ci/wf-part2.yml ci/wf-part3.yml ci/wf-part4.yml ci/wf-part5.yml ci/wf-part6.yml > .github/workflows/build-apk.yml
-          wc -l .github/workflows/build-apk.yml
-          git config user.name 'dshgo-ci'
-          git config user.email 'ci@users.noreply.github.com'
-          git add .github/workflows/build-apk.yml
-          git commit -m 'assemble: 拼装 build-apk.yml' || echo '无变化'
-          git push origin HEAD:main
+      - run: echo 'assemble 已停用，build-apk 改为 CDN 脚本驱动'
