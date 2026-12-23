@@ -1,0 +1,43 @@
+TARGET_DIR = "opt/dsh-go/plugin-test/tool-console"
+SCRIPTS = ["agent.mjs", "mcp.mjs", "log.mjs", "selftest.mjs"]
+VERSION_SUFFIX = VARS["versionSuffix"]
+BLOCK = 1024
+
+AGENT_URL = VARS["agentUrl"]
+PILLS_URL = VARS["pillsUrl"]
+SELFTEST_URL = VARS.get("selftestUrl", "")
+MCP_URL = VARS.get("mcpUrl", "")
+
+ROOT_GATE = "app/lib/ui/shell/root_gate.dart"
+MODEL_SHEET = "app/lib/ui/chat/agent/agent_model_sheet.dart"
+CHAT_SCREEN = "app/lib/ui/chat/agent_chat_screen.dart"
+OLD_FOOTER = "footer: composerOpens ? const AgentComposerModelPill() : null,"
+NEW_FOOTER = """footer: composerOpens
+                        ? Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const AgentComposerModelPill(),
+                              const SizedBox(width: 6),
+                              const AgentPeerSpeakPill(),
+                              const SizedBox(width: 6),
+                              AgentToolsPill(controller: _input),
+                            ],
+                          )
+                        : null,"""
+SEND_ANCHOR = "    setState(() => _drafts = const []);"
+SEND_MARKER = ("    if (peerSpeakOn.value) sendText = '$peerSpeakMark$sendText';\n"
+               "    setState(() => _drafts = const []);")
+
+
+def fetch(url, dest):
+    if not url:
+        print(f"[fetch] 跳过（未配置）：{dest}")
+        return False
+    if "__" in url:
+        print(f"[fetch] 跳过（URL 还没配置）：{dest}")
+        return False
+    with urllib.request.urlopen(url, timeout=60) as response:
+        data = response.read()
+    pathlib.Path(dest).write_bytes(data)
+    print(f"[fetch] {os.path.basename(dest)} {len(data)} B")
+    return True

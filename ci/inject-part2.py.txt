@@ -1,0 +1,13 @@
+def patch_dart(repo, tool_console_dir):
+    """把两个小件补进 Dart 源码；顺手把新的工具台脚本换掉 tc/agent.mjs。"""
+    agent_dest = os.path.join(tool_console_dir, "agent.mjs")
+    fetch(AGENT_URL, agent_dest)
+
+    fetch(SELFTEST_URL, os.path.join(tool_console_dir, "selftest.mjs"))
+    if MCP_URL:
+        fetch(MCP_URL, os.path.join(tool_console_dir, "mcp.mjs"))
+
+    pills = pathlib.Path(tool_console_dir).with_name("console_pills.dart.txt")
+    if not fetch(PILLS_URL, str(pills)):
+        print("[dart] 没有 pills 片段，跳过 UI 小件")
+        return
