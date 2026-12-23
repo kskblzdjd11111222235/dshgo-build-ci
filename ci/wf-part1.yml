@@ -1,0 +1,49 @@
+name: build-apk
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'logs/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    env:
+      TZ: Asia/Shanghai
+      DEV_ROOT: ${{ github.workspace }}/dev
+      GRADLE_OPTS: -Xmx1024m -Dorg.gradle.vfs.watch=false
+      FLUTTER_VERSION: 3.47.7
+      ICON_URL: https://aka.doubaocdn.com/s/CBUp3ZiI8L
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 环境与磁盘
+        run: |
+          free -h || true
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+          sudo apt-get clean || true
+          df -h /
+
+      - name: 拉取上游源码
+        run: |
+          BASE=1476978dae1708bf97ce7c4e4b461b11deaa5e94
+          if git clone --filter=blob:none --no-checkout https://github.com/NandoS2/dsh-go-pt.git dsh-go > /tmp/log-clone.txt 2>&1; then
+            git -C dsh-go fetch --depth 1 origin "$BASE" >> /tmp/log-clone.txt 2>&1 || true
+            if ! git -C dsh-go checkout "$BASE" >> /tmp/log-clone.txt 2>&1; then
+              rm -rf dsh-go
+              git clone --filter=blob:none --no-checkout https://github.com/nudtpc632/DshGo-avf.git dsh-go >> /tmp/log-clone.txt 2>&1
+              git -C dsh-go fetch --depth 1 origin "$BASE" >> /tmp/log-clone.txt 2>&1 || true
+              git -C dsh-go checkout "$BASE" >> /tmp/log-clone.txt 2>&1
+            fi
+            git -C dsh-go log --oneline -1
+            du -sh dsh-go
+          else
+            tail -50 /tmp/log-clone.txt; exit 1
+          fi
