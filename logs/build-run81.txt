@@ -1,0 +1,317 @@
+=== 环境与磁盘 ===
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       929Mi        14Gi        41Mi       756Mi        14Gi
+Swap:          3.0Gi          0B       3.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   60G   85G  42% /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   52G   93G  36% /
+=== 拉取上游源码 ===
+1476978da feat(hive): 接入 WebDSH 与官方 DSH Desktop，修复托管探测和 ACP 历史
+943M	dsh-go
+=== 覆盖双实例源码补丁 ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     2  100     2    0     0      3      0 --:--:-- --:--:-- --:--:--     3
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0  0 41190    0     0    0     0      0      0 --:--:--  0:00:06 --:--:--     0 52 41190   52 21591    0     0   3024      0  0:00:13  0:00:07  0:00:06  5034100 41190  100 41190    0     0   5763      0  0:00:07  0:00:07 --:--:-- 12496
+-rw-r--r-- 1 runner runner 1584 Dec 23 23:20 dsh-go/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/DshSlot.kt
+=== 改名字、换图标 ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100     2  100     2    0     0      4      0 --:--:-- --:--:-- --:--:--     4
+100  345k  100  345k    0     0   512k      0 --:--:-- --:--:-- --:--:--  512k
+assets/icon-src.png: PNG image data, 512 x 512, 8-bit/color RGBA, non-interlaced
+label -> 插件测试
+icon -> /home/runner/work/dshgo-build-ci/dshgo-build-ci/assets/icon-src.png (512, 512)
+icons -> mdpi, hdpi, xhdpi, xxhdpi, xxxhdpi
+ai-entry -> 设置首页已移除「服务商」入口
+builtin-agent -> 已内置「工具台」 -> /opt/dsh-go/plugin-test/tool-console
+124:        manifestPlaceholders["appLabel"] = when {
+=== 预装 JDK 17 ===
+Selecting previously unselected package ca-certificates-java.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 217194 files and directories currently installed.)
+Preparing to unpack .../ca-certificates-java_20240118ubuntu0.24.04.2_all.deb ...
+Unpacking ca-certificates-java (20240118ubuntu0.24.04.2) ...
+Selecting previously unselected package libpcsclite1:amd64.
+Preparing to unpack .../libpcsclite1_2.0.3-1build1_amd64.deb ...
+Unpacking libpcsclite1:amd64 (2.0.3-1build1) ...
+Selecting previously unselected package openjdk-17-jre-headless:amd64.
+Preparing to unpack .../openjdk-17-jre-headless_17.0.21.1+2-1~24.04.1_amd64.deb ...
+Unpacking openjdk-17-jre-headless:amd64 (17.0.21.1+2-1~24.04.1) ...
+Selecting previously unselected package openjdk-17-jdk-headless:amd64.
+Preparing to unpack .../openjdk-17-jdk-headless_17.0.21.1+2-1~24.04.1_amd64.deb ...
+Unpacking openjdk-17-jdk-headless:amd64 (17.0.21.1+2-1~24.04.1) ...
+Setting up libpcsclite1:amd64 (2.0.3-1build1) ...
+Setting up ca-certificates-java (20240118ubuntu0.24.04.2) ...
+Adding debian:ACCVRAIZ1.pem
+Adding debian:AC_RAIZ_FNMT-RCM.pem
+Adding debian:AC_RAIZ_FNMT-RCM_SERVIDORES_SEGUROS.pem
+Adding debian:ANF_Secure_Server_Root_CA.pem
+Adding debian:Actalis_Authentication_Root_CA.pem
+Adding debian:Amazon_Root_CA_1.pem
+Adding debian:Amazon_Root_CA_2.pem
+Adding debian:Amazon_Root_CA_3.pem
+Adding debian:Amazon_Root_CA_4.pem
+Adding debian:Atos_TrustedRoot_Root_CA_ECC_TLS_2021.pem
+Adding debian:Atos_TrustedRoot_Root_CA_RSA_TLS_2021.pem
+Adding debian:Autoridad_de_Certificacion_Firmaprofesional_CIF_A62634068.pem
+Adding debian:BJCA_Global_Root_CA1.pem
+Adding debian:BJCA_Global_Root_CA2.pem
+Adding debian:Buypass_Class_2_Root_CA.pem
+Adding debian:Buypass_Class_3_Root_CA.pem
+Adding debian:CA_Disig_Root_R2.pem
+Adding debian:CFCA_EV_ROOT.pem
+Adding debian:COMODO_ECC_Certification_Authority.pem
+Adding debian:COMODO_RSA_Certification_Authority.pem
+Adding debian:Certainly_Root_E1.pem
+Adding debian:Certainly_Root_R1.pem
+Adding debian:Certigna_Root_CA.pem
+Adding debian:Certum_EC-384_CA.pem
+Adding debian:Certum_Trusted_Network_CA.pem
+Adding debian:Certum_Trusted_Network_CA_2.pem
+Adding debian:Certum_Trusted_Root_CA.pem
+Adding debian:D-TRUST_BR_Root_CA_1_2020.pem
+Adding debian:D-TRUST_BR_Root_CA_2_2023.pem
+Adding debian:D-TRUST_EV_Root_CA_1_2020.pem
+Adding debian:D-TRUST_EV_Root_CA_2_2023.pem
+Adding debian:D-TRUST_Root_Class_3_CA_2_2009.pem
+Adding debian:D-TRUST_Root_Class_3_CA_2_EV_2009.pem
+Adding debian:DigiCert_Assured_ID_Root_G2.pem
+Adding debian:DigiCert_Assured_ID_Root_G3.pem
+Adding debian:DigiCert_Global_Root_G2.pem
+Adding debian:DigiCert_Global_Root_G3.pem
+Adding debian:DigiCert_TLS_ECC_P384_Root_G5.pem
+Adding debian:DigiCert_TLS_RSA4096_Root_G5.pem
+Adding debian:DigiCert_Trusted_Root_G4.pem
+Adding debian:GDCA_TrustAUTH_R5_ROOT.pem
+Adding debian:GTS_Root_R1.pem
+Adding debian:GTS_Root_R3.pem
+Adding debian:GTS_Root_R4.pem
+Adding debian:GlobalSign_ECC_Root_CA_-_R4.pem
+Adding debian:GlobalSign_ECC_Root_CA_-_R5.pem
+Adding debian:GlobalSign_Root_CA_-_R3.pem
+Adding debian:GlobalSign_Root_CA_-_R6.pem
+Adding debian:GlobalSign_Root_E46.pem
+Adding debian:GlobalSign_Root_R46.pem
+Adding debian:Go_Daddy_Root_Certificate_Authority_-_G2.pem
+Adding debian:HARICA_TLS_ECC_Root_CA_2021.pem
+Adding debian:HARICA_TLS_RSA_Root_CA_2021.pem
+Adding debian:Hellenic_Academic_and_Research_Institutions_ECC_RootCA_2015.pem
+Adding debian:Hellenic_Academic_and_Research_Institutions_RootCA_2015.pem
+Adding debian:HiPKI_Root_CA_-_G1.pem
+Adding debian:Hongkong_Post_Root_CA_3.pem
+Adding debian:ISRG_Root_X1.pem
+Adding debian:ISRG_Root_X2.pem
+Adding debian:IdenTrust_Commercial_Root_CA_1.pem
+Adding debian:IdenTrust_Public_Sector_Root_CA_1.pem
+Adding debian:Izenpe.com.pem
+Adding debian:Microsec_e-Szigno_Root_CA_2009.pem
+Adding debian:Microsoft_ECC_Root_Certificate_Authority_2017.pem
+Adding debian:Microsoft_RSA_Root_Certificate_Authority_2017.pem
+Adding debian:NAVER_Global_Root_Certification_Authority.pem
+Adding debian:NetLock_Arany_=Class_Gold=_Főtanúsítvány.pem
+Adding debian:OISTE_Server_Root_ECC_G1.pem
+Adding debian:OISTE_Server_Root_RSA_G1.pem
+Adding debian:OISTE_WISeKey_Global_Root_GB_CA.pem
+Adding debian:OISTE_WISeKey_Global_Root_GC_CA.pem
+Adding debian:QuoVadis_Root_CA_1_G3.pem
+Adding debian:QuoVadis_Root_CA_2_G3.pem
+Adding debian:QuoVadis_Root_CA_3_G3.pem
+Adding debian:SECOM_TLS_ECC_Root_CA_2024.pem
+Adding debian:SECOM_TLS_RSA_Root_CA_2024.pem
+Adding debian:SSL.com_EV_Root_Certification_Authority_ECC.pem
+Adding debian:SSL.com_EV_Root_Certification_Authority_RSA_R2.pem
+Adding debian:SSL.com_Root_Certification_Authority_ECC.pem
+Adding debian:SSL.com_Root_Certification_Authority_RSA.pem
+Adding debian:SSL.com_TLS_ECC_Root_CA_2022.pem
+Adding debian:SSL.com_TLS_RSA_Root_CA_2022.pem
+Adding debian:SZAFIR_ROOT_CA2.pem
+Adding debian:Sectigo_Public_Server_Authentication_Root_E46.pem
+Adding debian:Sectigo_Public_Server_Authentication_Root_R46.pem
+Adding debian:SecureSign_Root_CA14.pem
+Adding debian:SecureSign_Root_CA15.pem
+Adding debian:Security_Communication_ECC_RootCA1.pem
+Adding debian:Security_Communication_RootCA2.pem
+Adding debian:Starfield_Root_Certificate_Authority_-_G2.pem
+Adding debian:Starfield_Services_Root_Certificate_Authority_-_G2.pem
+Adding debian:SwissSign_RSA_TLS_Root_CA_2022_-_1.pem
+Adding debian:T-TeleSec_GlobalRoot_Class_2.pem
+Adding debian:T-TeleSec_GlobalRoot_Class_3.pem
+Adding debian:TUBITAK_Kamu_SM_SSL_Kok_Sertifikasi_-_Surum_1.pem
+Adding debian:TWCA_CYBER_Root_CA.pem
+Adding debian:TWCA_Global_Root_CA.pem
+Adding debian:TWCA_Root_Certification_Authority.pem
+Adding debian:Telekom_Security_TLS_ECC_Root_2020.pem
+Adding debian:Telekom_Security_TLS_RSA_Root_2023.pem
+Adding debian:Telia_EC_TLS_Root_CA_v3.pem
+Adding debian:Telia_RSA_TLS_Root_CA_v3.pem
+Adding debian:Telia_Root_CA_v2.pem
+Adding debian:TrustAsia_Global_Root_CA_G3.pem
+Adding debian:TrustAsia_Global_Root_CA_G4.pem
+Adding debian:TrustAsia_TLS_ECC_Root_CA.pem
+Adding debian:TrustAsia_TLS_RSA_Root_CA.pem
+Adding debian:TunTrust_Root_CA.pem
+Adding debian:UCA_Extended_Validation_Root.pem
+Adding debian:UCA_Global_G2_Root.pem
+Adding debian:USERTrust_ECC_Certification_Authority.pem
+Adding debian:USERTrust_RSA_Certification_Authority.pem
+Adding debian:certSIGN_Root_CA_G2.pem
+Adding debian:e-Szigno_Root_CA_2017.pem
+Adding debian:e-Szigno_TLS_Root_CA_2023.pem
+Adding debian:emSign_ECC_Root_CA_-_C3.pem
+Adding debian:emSign_Root_CA_-_C1.pem
+Adding debian:emSign_Root_CA_-_G1.pem
+Adding debian:vTrus_ECC_Root_CA.pem
+Adding debian:vTrus_Root_CA.pem
+done.
+Setting up openjdk-17-jre-headless:amd64 (17.0.21.1+2-1~24.04.1) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+Processing triggers for ca-certificates-java (20240118ubuntu0.24.04.2) ...
+done.
+Setting up openjdk-17-jdk-headless:amd64 (17.0.21.1+2-1~24.04.1) ...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+=== 预装 Flutter ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0 1504M    0  244k    0     0  1140k      0  0:22:30 --:--:--  0:22:30 1140k 12 1504M   12  189M    0     0   155M      0  0:00:09  0:00:01  0:00:08  155M 26 1504M   26  392M    0     0   177M      0  0:00:08  0:00:02  0:00:06  177M 41 1504M   41  625M    0     0   194M      0  0:00:07  0:00:03  0:00:04  194M 55 1504M   55  830M    0     0   197M      0  0:00:07  0:00:04  0:00:03  197M 68 1504M   68 1035M    0     0   198M      0  0:00:07  0:00:05  0:00:02  207M 82 1504M   82 1239M    0     0   199M      0  0:00:07  0:00:06  0:00:01  209M 95 1504M   95 1443M    0     0   199M      0  0:00:07  0:00:07 --:--:--  209M100 1504M  100 1504M    0     0   200M      0  0:00:07  0:00:07 --:--:--  205M
+Flutter 3.47.7 • channel stable • https://github.com/flutter/flutter.git
+Framework • revision abaf9c5237 (3 months ago) • 2026-10-08 09:51:21 -0700
+Engine • hash d8a2d6c768c334d53e16277f837970ffa1e2de81 (revision deb287481e) (2 months ago) • 2026-10-07 17:09:12.000Z
+Tools • Dart 3.13.5 • DevTools 2.60.0
+=== 给 Flutter 自带 Gradle 构建加镜像 ===
+patched /home/runner/work/dshgo-build-ci/dshgo-build-ci/dev/flutter/packages/flutter_tools/gradle/settings.gradle.kts
+=== 准备工具链 ===
+[toolchain 23:25:25] JDK present
+[toolchain 23:25:25] Flutter present
+[toolchain 23:25:25] cmdline-tools: commandlinetools-linux-13114758_latest.zip
+[toolchain 23:25:28] Flutter defaults: compileSdk=36 ndk=28.2.13676358
+[toolchain 23:26:10] done; source tooling/env.sh
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   61G   85G  42% /
+=== 构建 arm64 运行时 ===
+
+added 1 package in 2s
+[1;34m[runtime 23:27:48][0m npm ci pnpm@11.28.5 (pinned lock)
+
+added 1 package in 1s
+pnpm lock: version=11.28.5 integrity=sha512-SEVj0wtMKtJ8t... installed=11.28.5 extra=[] -> ok
+[1;34m[runtime 23:27:49][0m assembling rootfs (xz)
+rootfs /home/runner/work/dshgo-build-ci/dshgo-build-ci/dsh-go/runtime/out/arm64-v8a/assets/runtime/rootfs-arm64-v8a.tar.xz: 31458 files, 6724 dirs, 1681 symlinks, 898.9 MiB unpacked, 192.0 MiB archive
+wrote /home/runner/work/dshgo-build-ci/dshgo-build-ci/dsh-go/runtime/out/arm64-v8a/assets/runtime/manifest.json
+rootfs ELF objects: 836, wrong-arch: 0, warnings: 0
+[1;34m[runtime 23:29:32][0m arm64-v8a done: 192M archive total, version r17-dsh0.3.0-rc.2-node24.22.3-ubuntu24.04.5-85b681ee64ad
+wrote /home/runner/work/dshgo-build-ci/dshgo-build-ci/dsh-go/runtime/out/manifest.json
+total 193M
+drwxr-xr-x 2 runner runner 4.0K Dec 23 23:27 licenses
+-rw-r--r-- 1 runner runner  13K Dec 23 23:29 manifest.json
+-rw-r--r-- 1 runner runner 192M Dec 23 23:29 rootfs-arm64-v8a.tar.xz
+=== 下载 inject-rootfs.py ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0100     2  100     2    0     0      1      0  0:00:02  0:00:01  0:00:01     1
+100 13943  100 13943    0     0   7362      0  0:00:01  0:00:01 --:--:--  7362
+语法 OK
+333 ci/inject-rootfs.py
+37:SCRIPTS = ["agent.mjs", "mcp.mjs", "log.mjs", "selftest.mjs"]
+113:    fetch(SELFTEST_URL, os.path.join(tool_console_dir, "selftest.mjs"))
+=== 内置工具台脚本 ===
+[fetch] agent.mjs 33031 B（第 1 次）
+[fetch] selftest.mjs 11455 B（第 1 次）
+[fetch] mcp.mjs 4424 B（第 1 次）
+[fetch] console_pills.dart.txt 21805 B（第 1 次）
+[dart] 已挂上「对面」开关与工具弹窗，并对对面身份打隐形标记
+[gate] 引擎自动启动 + 就绪后重扫代理，已挂上
+[inject] rootfs 201321212 -> 201337292 字节，耗时 101s
+[inject] 新增：opt/dsh-go/plugin-test/tool-console 下 4 个脚本；entries dir+2 file+4
+[inject] runtimeVersion=r17-dsh0.3.0-rc.2-node24.22.3-ubuntu24.04.5-85b681ee64ad+plugintest10
+[inject] rootfsSha256=189669652077cfbd62c1e8d9e499e853f7d0a4c4ebe2910e4fb7a358220cd210
+-rw-r--r-- 1 runner runner 193M Dec 23 23:31 dsh-go/runtime/out/arm64-v8a/assets/runtime/rootfs-arm64-v8a.tar.xz
+opt/dsh-go/plugin-test/
+opt/dsh-go/plugin-test/tool-console/
+opt/dsh-go/plugin-test/tool-console/agent.mjs
+opt/dsh-go/plugin-test/tool-console/mcp.mjs
+opt/dsh-go/plugin-test/tool-console/log.mjs
+opt/dsh-go/plugin-test/tool-console/selftest.mjs
+=== 放宽 Gradle/Kotlin 内存 ===
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.0Gi       2.7Gi        45Mi        12Gi        14Gi
+Swap:          3.0Gi          0B       3.0Gi
+=== 打包「插件测试」===
+  webrtc_interface 1.5.1 (1.6.0 available)
+  window_manager 0.5.2 (0.7.2 available)
+  windows_file_picker 2.0.1 (2.2.0 available)
+  xml 7.0.1 (7.2.0 available)
+Got dependencies!
+70 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleArm64Release'...                   
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): flutter_webrtc
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Checking the license for package Android SDK Platform 35 in /home/runner/work/dshgo-build-ci/dshgo-build-ci/dev/android-sdk/licenses
+License for package Android SDK Platform 35 accepted.
+Preparing "Install Android SDK Platform 35 (revision 2)".
+"Install Android SDK Platform 35 (revision 2)" ready.
+Installing Android SDK Platform 35 in /home/runner/work/dshgo-build-ci/dshgo-build-ci/dev/android-sdk/platforms/android-35
+"Install Android SDK Platform 35 (revision 2)" complete.
+"Install Android SDK Platform 35 (revision 2)" finished.
+[=========                              ] 25%                                   
+Checking the license for package Android SDK Platform 34 in /home/runner/work/dshgo-build-ci/dshgo-build-ci/dev/android-sdk/licenses
+License for package Android SDK Platform 34 accepted.
+Preparing "Install Android SDK Platform 34 (revision 3)".
+"Install Android SDK Platform 34 (revision 3)" ready.
+Installing Android SDK Platform 34 in /home/runner/work/dshgo-build-ci/dshgo-build-ci/dev/android-sdk/platforms/android-34
+"Install Android SDK Platform 34 (revision 3)" complete.
+"Install Android SDK Platform 34 (revision 3)" finished.
+Flutter assets will be downloaded from https://storage.googleapis.com. Make sure you trust this source!
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[=========                              ] 25%                                   
+Font asset "DshIcons.ttf" was tree-shaken, reducing it from 54952 to 51532 bytes (6.2% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 4672 bytes (99.7% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Running Gradle task 'assembleArm64Release'...                     773.2s
+✓ Built build/app/outputs/flutter-apk/app-arm64-release.apk (289.7MB)
+APK JNI class definitions preserved
+
+dsh-go 2.2.0 (12232331, 2026-12-23 23:31 UTC+8)
+  app/build/app/outputs/flutter-apk/app-arm64-release.apk
+=== 收集产物 ===
+dsh-go/app/build/app/outputs/flutter-apk/app-arm64-release.apk
+dsh-go/app/build/app/outputs/apk/arm64/release/app-arm64-release.apk
+total 277M
+-rw-r--r-- 1 runner runner 277M Dec 23 23:44 app-arm64-release.apk
+=== 发布 Release ===
+https://github.com/kskblzdjd11111222235/dshgo-build-ci/releases/tag/build-81
+=== 提交日志 ===
+[main 2a1b620] logs: run 81
+ 6 files changed, 525 insertions(+)
+ create mode 100644 logs/log-apk-run81.txt
+ create mode 100644 logs/log-clone-run81.txt
+ create mode 100644 logs/log-flutterpatch-run81.txt
+ create mode 100644 logs/log-inject-run81.txt
+ create mode 100644 logs/log-runtime-run81.txt
+ create mode 100644 logs/log-setup-run81.txt
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+To https://github.com/kskblzdjd11111222235/dshgo-build-ci
+   459e805..2a1b620  HEAD -> main
+=== 构建完成 ===
