@@ -1,0 +1,55 @@
+          tar -xJf /tmp/flutter.tar.xz -C "$DEV_ROOT"
+          "$DEV_ROOT/flutter/bin/flutter" --version || true
+
+      - name: 给 Flutter 自带 Gradle 构建加镜像
+        run: |
+          set -o pipefail
+          python3 - <<'PY' 2>&1 | tee /tmp/log-flutterpatch.txt
+          import os, pathlib
+          p = pathlib.Path(os.environ['DEV_ROOT']) / 'flutter/packages/flutter_tools/gradle/settings.gradle.kts'
+          s = p.read_text(encoding='utf-8')
+          mirrors = ''.join(
+              '        maven { url = uri("%s") }\n' % u for u in (
+                  'https://maven.aliyun.com/repository/public',
+                  'https://maven.aliyun.com/repository/gradle-plugin',
+                  'https://maven.aliyun.com/repository/google',
+              ))
+          s = s.replace('    repositories {\n        google()',
+                        '    repositories {\n' + mirrors + '        google()', 1)
+          s = ('pluginManagement {\n    repositories {\n' + mirrors +
+               '        gradlePluginPortal()\n        google()\n        mavenCentral()\n    }\n}\n\n' + s)
+          p.write_text(s, encoding='utf-8')
+          print('patched', p)
+          PY
+
+      - name: 准备工具链
+        working-directory: dsh-go
+        run: |
+          python3 - <<'PY'
+          p = 'tooling/setup-toolchain.sh'
+          s = open(p).read()
+          s = s.replace('"emulator" "$SYSTEM_IMAGE"', '')
+          s = s.replace('https://storage.flutter-io.cn', 'https://storage.googleapis.com')
+          s = s.replace('https://pub.flutter-io.cn', 'https://pub.dev')
+          open(p, 'w').write(s)
+          PY
+          if bash tooling/setup-toolchain.sh > /tmp/log-setup.txt 2>&1; then
+            grep -E '^\[toolchain|Flutter defaults' /tmp/log-setup.txt | tail -20
+          else
+            grep -vE '^ *%|^ *[0-9]+ +[0-9]' /tmp/log-setup.txt | tail -60; exit 1
+          fi
+          df -h /
+
+      - name: 构建 arm64 运行时
+        working-directory: dsh-go
+        run: |
+          export ANDROID_HOME="$DEV_ROOT/android-sdk"
+          export ANDROID_SDK_ROOT="$DEV_ROOT/android-sdk"
+          TAWC_NDK=$(python3 -c "import json;print(json.load(open('runtime/tawcroot/source.json'))['ndkVersion'])")
+          export ANDROID_NDK_HOME="$DEV_ROOT/android-sdk/ndk/$TAWC_NDK"
+          if bash runtime/build-runtime.sh arm64-v8a > /tmp/log-runtime.txt 2>&1; then
+            tail -12 /tmp/log-runtime.txt
+          else
+            tail -150 /tmp/log-runtime.txt; exit 1
+          fi
+          ls -lh runtime/out/arm64-v8a/assets/runtime/
