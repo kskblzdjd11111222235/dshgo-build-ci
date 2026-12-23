@@ -1,3 +1,9 @@
+s_scan_state.dart';\n" + old_import, 1)
+
+    path.write_text(src, encoding="utf-8")
+    print("[gate] 引擎自动启动 + 就绪后重扫代理，已挂上")
+
+
 def build_additions(tool_console_dir):
     buffer = io.BytesIO()
     content_bytes = 0
@@ -47,11 +53,4 @@ def strip_trailing_zero_blocks(path):
             start = max(0, keep - chunk)
             handle.seek(start)
             data = handle.read(keep - start)
-            stripped = data.rstrip(b"\0")
-            if stripped:
-                keep = start + len(stripped)
-                break
-            keep = start
-        keep -= keep % BLOCK
-        handle.truncate(keep)
-        return keep
+       
