@@ -1,15 +1,4 @@
-def patch_dart(repo, tool_console_dir):
-    """把两个小件补进 Dart 源码；顺手把新的工具台脚本换掉 tc/agent.mjs。"""
-    agent_dest = os.path.join(tool_console_dir, "agent.mjs")
-    fetch(AGENT_URL, agent_dest)
-
-    fetch(SELFTEST_URL, os.path.join(tool_console_dir, "selftest.mjs"))
-    if MCP_URL:
-        fetch(MCP_URL, os.path.join(tool_console_dir, "mcp.mjs"))
-
-    pills = pathlib.Path(tool_console_dir).with_name("console_pills.dart.txt")
-    if not fetch(PILLS_URL, str(pills)):
-        print("[dart] 没有 pills 片段，跳过 UI 小件")
+  print("[dart] 没有 pills 片段，跳过 UI 小件")
         return
 
     model_sheet = pathlib.Path(repo) / MODEL_SHEET
@@ -40,3 +29,16 @@ def patch_dart(repo, tool_console_dir):
         print("[dart] 已挂上「对面」开关与工具弹窗，并对对面身份打隐形标记")
     else:
         raise SystemExit("[dart] footer 结构和预期不符，拒绝继续打包")
+
+
+def patch_root_gate(repo):
+    """让引擎随 App 启动自动拉起，并在引擎就绪时自动重扫代理，省掉手动重启。"""
+    path = pathlib.Path(repo) / ROOT_GATE
+    src = path.read_text(encoding="utf-8")
+    if "插件测试版：引擎" in src:
+        print("[gate] 已经改过，跳过")
+        return
+
+    old_auto = ("    final settings = ref.read(settingsProvider);\n"
+                "    if (!settings.autoStartLocal) return;\n"
+                
