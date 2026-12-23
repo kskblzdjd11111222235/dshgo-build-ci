@@ -1,0 +1,1 @@
+SCRIPTS = ["agent.mjs", "mcp.mjs", "log.mjs", "selftest.mjs"]
