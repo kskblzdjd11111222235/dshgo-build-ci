@@ -1,0 +1,21 @@
+Cloning into 'dsh-go'...
+From https://github.com/NandoS2/dsh-go-pt
+ * branch              1476978dae1708bf97ce7c4e4b461b11deaa5e94 -> FETCH_HEAD
+Note: switching to '1476978dae1708bf97ce7c4e4b461b11deaa5e94'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 1476978da feat(hive): 接入 WebDSH 与官方 DSH Desktop，修复托管探测和 ACP 历史
